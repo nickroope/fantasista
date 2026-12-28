@@ -1010,13 +1010,10 @@ function shotPic(){const g=$('gg'),bw=g.clientWidth,bh=g.clientHeight,{there}=pi
  sc.background=null;rd.shadowMap.autoUpdate=false;G.picFloor.color.set(tint?INK:'#ffffff');G.picFloor.opacity=tint?.2:.16;rd.setClearColor(tint==='good'?'#3fdc86':tint==='poor'?'#ff6b7d':INK,1);rd.setViewport(0,0,pw/pr,ph/pr);rd.setScissor(0,0,pw/pr,ph/pr);rd.setScissorTest(true);rd.render(sc,cam);
  g.width=pw;g.height=ph;const el2=rd.domElement;g.getContext('2d').drawImage(el2,0,el2.height-ph,pw,ph,0,0,pw,ph);g.style.opacity=there?1:.5;
  rd.setScissorTest(false);rd.setViewport(0,0,W,H);sc.background=bg;rd.shadowMap.autoUpdate=sh;for(const[q,a,o]of mats){q.transparent=a;q.opacity=o}ballM.position.copy(was);ballM.scale.setScalar(1);ballM.visible=vis}
-/* The wall as one dark outline, to scale, as it stood when the ball got there. The outline is the surface a ball would
-   roll over, so any gap too narrow for the ball is filled in and only gaps it could really use are left open.
-   White ball = where it crossed. On a hit, the dashed ball is the nearest spot that would have cleared. */
-function wallShape(j){const r=BALLR,L=men(K),low=x=>{let y=-1;for(const m of L){const d=Math.abs(x-(m.x-K.wx)),a=d-.25*m.k,h=.165+r;if(d<h)y=Math.max(y,1.7*m.k+Math.sqrt(h*h-d*d));if(a<r)y=Math.max(y,1.46*m.k+Math.sqrt(r*r-Math.max(0,a)**2))}return y},w=K.n*GAP/2+.05,pt2=[];
- for(let x=-w;x<=w;x+=.012){let y=9;for(let u=-r;u<=r+.001;u+=r/8){const c0=low(x+u);y=Math.min(y,c0<0?0:c0-Math.sqrt(Math.max(0,r*r-u*u)))}pt2.push([x,Math.max(0,y)])}
- let d='',on=false;for(const[x,y]of pt2){if(y>0){d+=(on?'L':`M${x.toFixed(3)} ${(-j).toFixed(3)}L`)+x.toFixed(3)+' '+(-j-y).toFixed(3);on=x}else if(on!==false){d+=`L${on.toFixed(3)} ${(-j).toFixed(3)}Z`;on=false}}
- if(on!==false)d+=`L${on.toFixed(3)} ${(-j).toFixed(3)}Z`;return d}
+/* The wall as dark figures, to scale, as it stood when the ball got there: one for each player, adult or child, with the same head and
+   body the ball is tested against. White ball = where it crossed. On a hit, the dashed ball is the nearest spot that would have cleared. */
+function wallShape(j){const f=v=>v.toFixed(3);return men(K).map(m=>{const x=m.x-K.wx,k=m.k,X=v=>f(x+v*k),Y=v=>f(-j-v*k),r=.165;
+ return`M${X(-.22)} ${Y(0)}L${X(-.22)} ${Y(.72)}L${X(-.25)} ${Y(.76)}L${X(-.25)} ${Y(1.38)}Q${X(-.25)} ${Y(1.46)} ${X(-.17)} ${Y(1.46)}L${X(-.07)} ${Y(1.47)}L${X(-.07)} ${Y(1.6)}L${X(.07)} ${Y(1.6)}L${X(.07)} ${Y(1.47)}L${X(.17)} ${Y(1.46)}Q${X(.25)} ${Y(1.46)} ${X(.25)} ${Y(1.38)}L${X(.25)} ${Y(.76)}L${X(.22)} ${Y(.72)}L${X(.22)} ${Y(0)}L${X(.035)} ${Y(0)}L${X(.035)} ${Y(.66)}L${X(-.035)} ${Y(.66)}L${X(-.035)} ${Y(0)}ZM${f(x-r)} ${f(-j-1.7*k)}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0Z`}).join('')}
 let wkey='';
 function wallPic(){const s=R?(phase==='fly'?pt/K.T:1):0,past=R&&s>=wallS(aim(),K),key=[S.stage,S.kick,K.wx,past].join();if(key===wkey)return;wkey=key;
  const p=path(aim(),K,wallS(aim(),K)),j=past?K.st.jump:0,x=p.x-K.wx,hit=past&&R.kind==='wall',m=hit?wallMiss(p.x,p.y,K):{dx:0,dy:0},n=v=>v.toFixed(3);
@@ -1287,7 +1284,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=126,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=127,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:`kick ${l.kick+1} of ${l.path?LEVELS.length:5}`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
