@@ -16,3 +16,4 @@ A 3D free kick game for your phone. Four taps set direction, launch angle, curve
 - `three.min.js`: the 3D library (three.js r128), stored here so the game works offline.
 - `fonts/`: Lilita One and Figtree.
 - `manifest.webmanifest`, `sw.js`, `icons/`: what makes it installable and offline.
+- `LICENSES.txt`: licence notices for three.js and the two fonts.
