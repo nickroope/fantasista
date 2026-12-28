@@ -21,7 +21,9 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 <style>
 #hud{position:fixed;inset:0 0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;max-width:640px;margin:auto}
 #hud button{pointer-events:auto;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:#fff;padding:9px}
-#hud svg{display:block;width:100%;height:100%}
+#hud svg,#hmb svg{display:block;width:100%;height:100%}
+#hmb{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:#fff;padding:10px;box-shadow:0 4px 0 var(--ink)}.hop #hmb{display:none}
+#ver{margin:3px auto 0;padding:4px 14px 5px;font:800 16px/1.2 Figtree,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:99px}#hm .go{font-size:18px;padding:0 6px}#hm #hmv{font-size:18px;font-weight:800}#hm #hmc{font-size:13px;font-weight:500}#hm #upd{grid-column:1/-1}#hm #hrs{grid-column:1/-1}#hm #hrs.sure{background:#ff4d6d;color:#1d1440}
 .tag{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:5px 11px;min-height:44px}
 .tag b{display:block;font:400 21px/1 var(--disp)}.tag span{font-size:13px;line-height:1.1;font-weight:700}
 #wind{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0;min-height:0}/* the 3D view shows wind on the ground; this stays for screen readers */
@@ -88,11 +90,13 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 <div id="ps" class="dlg" role="dialog" aria-labelledby="psh" hidden><div><h2 id="psh">Show a shot</h2><p id="psm" aria-live="polite"></p><textarea id="pst" aria-label="Paste shot data here" placeholder="Paste the shot data here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div><button class="go" id="psg" disabled>Show shot</button><button class="go alt" id="psx">Close</button></div></div></div>
 <div id="mn" class="dlg" role="dialog" aria-modal="true" aria-labelledby="mnh" hidden><div><h2 id="mnh"></h2><p id="mns"></p><ul id="mnl" aria-label="How hard each part of this kick is"></ul><button class="go" id="mnx">Resume</button><div>
 <button class="go alt" id="mnr">Restart kick</button><button class="go alt" id="rpi">Last replay</button><button class="go alt" id="snd"></button><button class="go alt" id="quit">Main menu</button></div></div></div>
+<div id="hm" class="dlg" role="dialog" aria-modal="true" aria-labelledby="hmh" hidden><div><h2 id="hmh">Fantasista</h2><p id="hmv"></p><p id="hmp"></p><div>
+<button class="go alt" id="hs1"></button><button class="go alt" id="hs2"></button><button class="go alt" id="hs3"></button><button class="go alt" id="psb">Paste shot data</button><button class="go alt" id="upd" hidden>Check for updates</button><button class="go alt" id="hrs"></button></div><p id="hmc">Made with three.js, and the typefaces Figtree and Lilita One.</p><button class="go" id="hmx">Close</button></div></div>
 <div id="sc" class="dlg" role="dialog" aria-modal="true" aria-labelledby="sch" hidden><section><h2 id="sch"></h2><div id="scm"></div><p id="scp"></p><button class="go" id="scg"></button><button class="go alt" id="scx"></button></section></div>
 <div id="sd" class="dlg" role="dialog" aria-labelledby="sdh" hidden><div><h2 id="sdh">Shot data</h2><p id="sdm" aria-live="polite"></p><textarea id="sdt" readonly aria-label="Shot data as text"></textarea><div><button class="go" id="sdc">Copy</button><button class="go alt" id="sdx">Close</button></div></div></div>
 <div id="rpl" hidden>Replay</div><div id="rp" hidden><div id="rpa" role="group" aria-label="Camera" hidden><button data-c="orig">Original</button><button data-c="goal">Goal</button><button data-c="side">Side</button><button data-c="ball">Ball</button><button data-c="top">Above</button></div><div><button id="rpc" aria-haspopup="true" aria-controls="rpa" aria-expanded="false"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M9.5 5l1.8-3h5.4l1.8 3H23a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#1d1440"/><circle cx="14" cy="13.2" r="5" fill="none" stroke="#fff" stroke-width="2.6"/></svg></button><button id="rpp">Pause</button><button id="rps"></button><button id="rpd">Data</button><button id="rpx">Done</button></div><input type="range" id="rpt" min="0" max="1000" value="0" aria-label="Move through the replay"></div>
 <section id="home"><div id="map"><div id="land"></div></div><div id="mt" class="tag"><b id="mk"></b><span id="mp"></span></div>
-<div id="mb"><button class="go" id="play"></button><button class="go alt" id="inst" hidden>Install as an app</button><button class="go alt" id="psb">Paste shot data</button></div></section>
+<div id="mb"><button class="go" id="play"></button><button class="go alt" id="inst" hidden>Install as an app</button><p id="ver"></p></div><button id="hmb" aria-label="Menu and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1440" stroke-width="3.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></section>
 <section class="ov" id="end" hidden><div><h2 id="et"></h2><p id="ep"></p></div><div class="box"><button class="go" id="e1"></button><button class="go alt" id="e3">Replay last shot</button></div></section>
 
 <script src="three.min.js"></script>
@@ -518,142 +522,142 @@ const LEVELS=[
  /* training: each teaches one thing. A keeper at 60 metres means nobody in goal */
  [133,11,17.2,0,0,0,60,0,0,0,4.6,.3,3,0,0],
  [134,11,18,0,-.35,-1,60,0,0,3,4.3,.3,3,0,0],
- [135,11,18,0,-.9,-1,1.2,0,0,2,4,.34,2.5,0,0],
- [136,11,18,0,-.9,-1,1.1,1.2,0,2,4,.34,2.5,0,0],
- [50,7,17.2,0,0,0,1.5365,0.0083,-0.0018,2,3.24,0.311,2.74,0,3],
- [51,7,17.8293,-0.268,0.3303,1,-1.8566,0.0846,0.0905,3,4,0.32,2.4,0,2],
- [52,7,18.4184,0.3678,0.1953,1,-1.6092,0.0876,0.0492,3,3.83,0.32,2.95,0,5],
- [53,7,18.1879,0,0.2035,0,1.552,0.148,0.2209,3,3.29,0.301,3.02,0,6],
- [54,7,21.3442,-0.6368,-0.1376,1,-1.2211,0.1334,0.0827,3,3.5,0.306,2.76,0,1],
- [55,7,19.7907,-0.2152,0.804,1,-1.9862,-0.1189,-0.176,4,3.5,0.302,2.81,0,6],
- [56,7,21.4702,0.4224,-0.8561,-1,1.8057,0.3368,0.1649,5,3.1,0.292,3.35,0,10],
- [0,4,18.3725,0.0326,-0.2377,-1,1.0255,0,0,2,3.31,0.308,3.2,0,0],
- [1,4,17.5085,-0.1891,0.8683,1,-1.5214,0,0,2,3.5,0.32,2.6,0,0],
- [2,4,18.1832,0.3322,-1.4108,-1,1.7274,0,0,3,3.44,0.32,2.6,0,0],
- [3,4,18.2272,-0.0757,-0.3809,-1,1.1706,0,0,3,3.23,0.286,3.4,0,0],
- [4,4,20.6632,-0.5469,1.5006,1,-1.7207,0,0,3,3.17,0.312,3.07,0,0],
- [5,4,17.924,-0.2868,0.5269,1,-1.1246,0,0,3,3.46,0.299,2.97,0,0],
- [6,4,21.1976,0.6273,-0.8126,-1,1.1284,0,0,3,3.5,0.309,2.8,0,0],
- [7,0,17.4552,0.1722,-0.6047,-1,1.0591,0.1509,-0.242,3,3.5,0.298,2.71,0,0],
- [8,0,18.7734,-0.3643,1.3344,1,-1.3061,0.3104,0.3954,3,3.5,0.309,2.61,0,0],
- [9,0,22.2205,-0.6888,0.3228,1,-1.7526,-0.4096,0.1794,3,3.5,0.303,2.6,0,0],
- [10,0,17.2095,-0.0334,-1.0461,-1,0.6334,0.6733,-0.1446,3,3.39,0.284,3.03,0,0],
- [11,0,20.7731,0.2198,-0.3472,-1,1.3225,-0.7234,-0.3474,3,3.27,0.293,3.49,0,0],
- [12,0,24.0328,-0.7692,-0.1544,1,-2.0556,0.4948,-0.068,3,3.41,0.286,3.17,0,0],
- [13,0,23.1323,-0.5457,1.0864,1,-1.6591,-0.3454,-1.275,4,3.45,0.301,2.77,0,0],
- [57,8,17.3589,0.1362,-1.1506,-1,1.733,0.2171,0.031,4,3.07,0.297,3.23,0.05,0],
- [58,8,19.409,-0.4796,0.3406,1,-0.9773,-0.0306,-0.2408,4,3.37,0.287,2.83,0.06,0],
- [59,8,24.9206,-0.8125,-0.0958,-1,2.2,0.2033,-0.0878,4,3.17,0.285,2.99,0.07,0],
- [60,8,17.5599,-0.0888,0.4034,1,-1.6574,-0.0448,0.2448,5,2.84,0.277,3.37,0.1,0],
- [61,8,17.856,0.2711,-0.7153,-1,1.3755,0.324,-0.0537,5,2.84,0.285,3.19,0.13,0],
- [62,8,21.0077,-0.6146,0.3078,1,-1.5904,-0.2519,-0.08,4,3.08,0.291,3.72,0.13,0],
- [63,8,18.0856,-0.316,0.9972,1,-0.9322,-0.261,0.454,5,3,0.293,3.03,0.09,0],
- [14,1,18.0859,0.1349,-1.4329,-1,0.5711,0.1566,0.1518,3,3.5,0.297,3.05,0.15,0],
- [15,1,20.1721,0.5515,-0.8599,-1,1.4624,-0.147,0.071,4,3.16,0.287,3.13,0.17,0],
- [16,1,25.068,-0.8181,0.2612,1,-2.2,-0.1372,0.0727,3,2.94,0.293,2.97,0.17,0],
- [17,1,19.2264,0.0325,0.7205,1,-2.0013,0.0904,-0.4078,4,2.8,0.283,3.5,0.16,0],
- [18,1,21.2037,0.418,-0.5914,-1,1.2694,0.0398,0.3113,4,3,0.279,3.02,0.22,0],
- [19,1,24.6889,0.8035,-0.1725,-1,1.9944,-0.2751,0.2705,4,3.46,0.288,3.32,0.16,0],
- [20,1,25.5594,-0.9667,0.7554,1,-1.7869,0.3894,0.1721,3,2.94,0.296,2.94,0.21,0],
- [21,2,18.5674,-0.3883,0.4902,1,-1.2345,-0.0438,0.8077,3,2.63,0.272,3.51,0.24,0],
- [22,2,23.6737,0.7609,-0.3297,-1,2.1703,-1.0327,-0.0907,4,2.87,0.294,2.81,0.22,0],
- [23,2,24.7867,-0.0849,0.3088,1,-1.6704,-0.2683,-1.1632,4,2.5,0.273,3.6,0.27,0],
- [24,2,24.8827,-1.009,-0.3109,1,-2.0599,0.4642,-0.519,3,3.12,0.275,3.27,0.28,0],
- [25,2,23.7424,-0.5391,0.5173,1,-1.948,-1.0872,1.0152,4,2.57,0.279,3.32,0.26,0],
- [26,2,23.5139,0.2956,-0.87,-1,1.919,1.5975,0.0513,5,2.19,0.268,3.13,0.25,0],
- [27,2,26.6228,0.4433,-0.6931,-1,1.8223,0.5188,-1.1707,4,2.54,0.274,2.85,0.33,0],
- [64,9,20.4154,0.3276,-0.8029,-1,1.6318,-0.6564,-0.5876,4,2.6,0.28,3.67,0.25,0],
- [65,9,23.4905,0.5424,-0.0302,-1,1.572,-0.3976,-1.0458,4,2.47,0.273,3.35,0.29,0],
- [66,9,23.5505,-0.0934,-0.1998,-1,1.7676,-0.7298,-0.9773,4,2.31,0.274,3.43,0.27,0],
- [67,9,21.5921,-0.2789,0.7523,1,-1.5213,-0.8769,-1.0819,4,2.4,0.277,3.3,0.31,0],
- [68,9,24.8176,0.8068,0.1165,-1,1.8576,-1.4488,-0.4903,4,2.67,0.266,3.34,0.28,0],
- [69,9,24.4869,0.439,-0.0113,-1,1.7082,1.5821,-0.0488,5,2.17,0.264,3.72,0.29,0],
- [70,9,27.5799,0.0834,-0.0963,-1,1.6431,-1.9462,-0.642,5,2.35,0.278,3.21,0.34,0],
- [28,6,22.6773,-0.3708,1.3384,1,-1.308,0,0,4,2.23,0.27,3.61,0.35,0],
- [29,6,24.9791,-0.8144,0.528,1,2.2,0,0,4,2.02,0.274,3.58,0.35,0],
- [30,6,24.4496,0.1828,-0.0116,-1,1.6962,0,0,5,1.96,0.269,3.84,0.4,0],
- [31,6,20.9584,0.097,0.2387,1,-1.6076,0,0,4,1.85,0.269,3.9,0.37,0],
- [32,6,25.8438,-0.592,-0.0509,1,-2.047,0,0,5,2.18,0.266,3.41,0.36,0],
- [33,6,26.3945,-0.3207,0.1586,1,-1.5584,0,0,5,2.1,0.258,3.98,0.39,0],
- [34,6,24.6011,0.7934,-1.2982,-1,1.8889,0,0,5,1.84,0.256,4.06,0.44,0],
- [35,3,22.0793,0.2923,-0.4233,-1,1.241,-0.0169,0.323,4,2.05,0.278,3.92,0.35,0],
- [36,3,25.5174,-0.8346,0.1715,-1,2.2,0.1092,-0.5554,4,2.21,0.274,3.33,0.34,0],
- [37,3,26.4745,0.0552,-0.1353,-1,2.0884,0.2055,-0.9256,5,1.99,0.276,3.92,0.36,0],
- [38,3,24.3381,1.0426,0.2044,-1,2.1153,0.0839,0.5533,3,2.29,0.275,3.46,0.35,0],
- [39,3,26.7241,0.5526,-0.6281,-1,2.2,0.0213,-0.6984,5,2.35,0.273,3.31,0.36,0],
- [40,3,27.9359,-0.3311,-1.2168,-1,2.1344,0.7239,-0.0933,5,2.45,0.264,3.73,0.35,0],
- [41,3,24.6727,-0.6893,0.6413,1,-1.9353,0.1059,-0.7526,5,2.14,0.26,3.81,0.39,0],
- [42,3,31.8361,-0.0752,0.7808,1,-2.2,0.286,-0.8519,5,2.37,0.282,3.36,0.41,0],
- [71,10,21.9687,-0.2551,1.0219,1,-1.2168,-0.3492,-1.339,4,2.32,0.272,3.65,0.28,0],
- [72,10,22.3529,0.5234,-0.6799,-1,1.3688,0.9916,-1.7184,4,2.31,0.27,3.85,0.29,0],
- [73,10,24.6482,0.0226,-0.3802,-1,2.0259,0.0467,-2.0664,5,2.3,0.27,3.75,0.31,0],
- [74,10,21.8926,-0.3126,1.09,1,-0.9874,-0.717,-2.2186,4,2,0.275,3.69,0.35,0],
- [75,10,25.9696,-0.8199,0.4591,1,1.8759,-1.3596,-1.2689,4,2.4,0.268,3.88,0.38,0],
- [76,10,26.539,0.3526,-0.5348,-1,1.7622,0.7487,-2.0348,5,2.11,0.266,3.79,0.35,0],
- [77,10,28.2088,0.0509,0.2252,-1,2.0286,0.1387,-2.7234,5,1.96,0.274,3.93,0.39,0],
- [43,5,20.7012,0.1617,-0.2719,-1,0.9961,-2.5834,2.4279,4,2,0.264,3.87,0.26,0],
- [44,5,23.5508,-0.667,0.7059,1,-1.4491,-3.3353,-0.8349,4,2.11,0.272,4.16,0.24,0],
- [45,5,25.1512,-0.155,0.1958,1,-1.3544,1.1216,3.4551,4,2.44,0.277,3.38,0.25,0],
- [46,5,26.5682,0.9089,-0.5109,-1,1.5513,-2.1859,-2.0345,3,2.14,0.266,3.33,0.29,0],
- [47,5,24.6472,0.4585,-0.9414,-1,1.4624,2.2233,-3.5058,4,2.8,0.265,3.46,0.29,0],
- [48,5,25.8652,-0.7346,0.6462,1,-1.2332,-3.8342,-0.1206,4,2.16,0.263,3.51,0.32,0],
- [49,5,26.7273,-0.2154,0.9979,1,-1.3099,-3.2843,-1.9048,4,2.17,0.262,3.76,0.29,0],
+ [135,11,18,0,-1.6,-1,1.2,0,0,2,4,.34,2.5,0,0],
+ [136,11,18,0,-1.6,-1,1.1,1.2,0,2,4,.34,2.5,0,0],
+ [50,7,17.2,0,-1.7336,-1,2.0196,0,0,2,3.69,0.313,2.6,0,3],
+ [51,7,17.8293,-0.268,1.5008,1,-1.9726,0.0846,0.0905,3,4.18,0.32,2.6,0,2],
+ [52,7,18.6298,0.3678,1.042,1,-2.2,0.0876,0.0492,3,4.03,0.318,2.7,0,5],
+ [53,7,18.0468,0,-1.4857,-1,2.0341,0.148,0.2209,3,3.42,0.307,2.72,0,6],
+ [54,7,21.3442,-0.6368,1.0125,1,-1.7446,0.1334,0.0827,3,3.95,0.313,2.63,0,1],
+ [55,7,19.5047,-0.2152,1.0813,1,-2.2,-0.1189,-0.176,4,3.63,0.3,2.6,0,6],
+ [56,7,21.4702,0.4224,-0.4996,-1,1.8057,0.3368,0.1649,5,3.1,0.292,3.35,0,10],
+ [0,4,17.2161,0.0326,-1.689,-1,1.4476,0,0,2,3.5,0.32,2.6,0,0],
+ [1,4,18.6231,-0.1891,1.7522,1,-1.2586,0,0,2,3.16,0.316,2.76,0,0],
+ [2,4,18.2461,0.3322,-1.3637,-1,1.8807,0,0,3,3.5,0.316,2.74,0,0],
+ [3,4,17.2488,-0.0757,-1.3947,-1,1.8483,0,0,3,3.5,0.3,2.6,0,0],
+ [4,4,20.3007,-0.5469,1.0893,1,-1.8949,0,0,3,3.26,0.316,2.94,0,0],
+ [5,4,17.924,-0.2868,1.4472,1,-1.1693,0,0,3,3.48,0.305,2.61,0,0],
+ [6,4,21.915,0.6273,-0.8743,-1,1.1934,0,0,3,3.18,0.302,3.11,0,0],
+ [7,0,17.7829,0.1722,-1.5532,-1,1.616,0.1509,-0.242,3,3.42,0.303,2.63,0,0],
+ [8,0,18.8621,-0.3643,1.3886,1,-1.3626,0.3104,0.3954,3,3.5,0.308,2.76,0,0],
+ [9,0,22.2205,-0.6888,0.7521,1,-1.7013,-0.4096,0.1794,3,3.29,0.303,2.8,0,0],
+ [10,0,17.2095,-0.0334,-1.2888,-1,1.19,0.6733,-0.1446,3,3.5,0.299,2.6,0,0],
+ [11,0,19.5504,0.2198,-1.1979,-1,1.7944,-0.7234,-0.3474,3,3.5,0.298,3.37,0,0],
+ [12,0,24.2834,-0.7692,0.4633,1,-1.6755,0.4948,-0.068,3,3.39,0.311,2.99,0,0],
+ [13,0,22.7379,-0.5457,0.3794,1,-0.8631,-0.3454,-1.275,4,3.23,0.302,2.95,0,0],
+ [57,8,17.3589,0.1362,-1.2277,-1,1.733,0.2171,0.031,4,3.07,0.297,3.23,0.05,0],
+ [58,8,19.7992,-0.4796,0.9005,1,-1.3287,-0.0306,-0.2408,4,3.33,0.289,2.91,0.06,0],
+ [59,8,24.935,-0.8125,-0.0737,-1,1.8809,0.2033,-0.0878,4,3.46,0.294,2.91,0.07,0],
+ [60,8,17.5599,-0.0888,0.9054,1,-1.6574,-0.0448,0.2448,5,2.84,0.277,3.37,0.1,0],
+ [61,8,17.8444,0.2711,-0.9633,-1,1.4044,0.324,-0.0537,5,2.78,0.283,3.33,0.13,0],
+ [62,8,21.4443,-0.6146,0.7552,1,-1.935,-0.2519,-0.08,4,3.23,0.296,3.64,0.13,0],
+ [63,8,18.0856,-0.316,0.8131,1,-0.9415,-0.261,0.454,5,2.9,0.293,3.12,0.09,0],
+ [14,1,17.6577,0.1349,-1.5632,-1,0.5079,0.1566,0.1518,3,3.44,0.303,2.96,0.15,0],
+ [15,1,20.1592,0.5515,-0.7865,-1,1.5103,-0.147,0.071,4,3.01,0.289,3.14,0.17,0],
+ [16,1,25.4012,-0.8181,0.5015,1,-2.2,-0.1372,0.0727,3,2.59,0.292,2.74,0.17,0],
+ [17,1,18.6349,0.0325,1.1248,1,-2.2,0.0904,-0.4078,4,2.54,0.292,3.3,0.16,0],
+ [18,1,21.6144,0.418,-0.8605,-1,1.2909,0.0398,0.3113,4,2.56,0.271,2.94,0.22,0],
+ [19,1,25.3737,0.8035,-0.3624,-1,2.2,-0.2751,0.2705,4,3.3,0.288,3.34,0.16,0],
+ [20,1,25.5023,-0.9667,0.2078,1,-1.7939,0.3894,0.1721,3,3.06,0.295,2.88,0.21,0],
+ [21,2,18.5674,-0.3883,1.1519,1,-1.5127,-0.0438,0.8077,3,2.64,0.271,3.42,0.24,0],
+ [22,2,23.6737,0.7609,-0.4067,-1,1.9183,-1.0327,-0.0907,4,2.95,0.288,2.89,0.22,0],
+ [23,2,24.6643,-0.0849,0.6301,1,-1.8124,-0.2683,-1.1632,4,2.71,0.272,3.6,0.27,0],
+ [24,2,24.7776,-1.009,0.2628,1,-2.1257,0.4642,-0.519,3,3.5,0.279,2.89,0.28,0],
+ [25,2,24.4247,-0.5391,0.5993,1,-2.0397,-1.0872,1.0152,4,2.21,0.277,3.47,0.26,0],
+ [26,2,23.4971,0.2956,-0.4033,-1,1.779,1.5975,0.0513,5,2.03,0.267,3.26,0.25,0],
+ [27,2,26.8176,0.4433,-0.5226,-1,1.8512,0.5188,-1.1707,4,2.4,0.267,3.08,0.33,0],
+ [64,9,20.1852,0.3276,-0.9282,-1,1.7838,-0.6564,-0.5876,4,2.6,0.284,3.51,0.25,0],
+ [65,9,23.3081,0.5424,-0.5991,-1,1.6341,-0.3976,-1.0458,4,2.72,0.28,3.25,0.29,0],
+ [66,9,23.1903,-0.0934,-0.5857,-1,2.1397,-0.7298,-0.9773,4,2.53,0.282,3.1,0.27,0],
+ [67,9,21.5473,-0.2789,0.8338,1,-1.3152,-0.8769,-1.0819,4,2.43,0.279,3.23,0.31,0],
+ [68,9,25.174,0.8068,-0.2908,-1,1.8298,-1.4488,-0.4903,4,2.95,0.264,3.25,0.28,0],
+ [69,9,24.283,0.439,-0.3583,-1,1.8457,1.5821,-0.0488,5,2.17,0.262,3.84,0.29,0],
+ [70,9,27.828,0.0834,-0.2625,-1,2.2,-1.9462,-0.642,5,2.46,0.288,3.24,0.34,0],
+ [28,6,23.0313,-0.3708,0.6812,1,-1.2325,0,0,4,2.27,0.272,3.81,0.35,0],
+ [29,6,24.9703,-0.8144,0.2038,1,2.2,0,0,4,2.1,0.277,3.27,0.35,0],
+ [30,6,24.4708,0.1828,-0.328,-1,2.0483,0,0,5,1.86,0.27,3.77,0.4,0],
+ [31,6,21.027,0.097,0.8708,1,-1.6407,0,0,4,1.79,0.266,3.91,0.37,0],
+ [32,6,25.9317,-0.592,0.1333,1,-1.9592,0,0,5,2.1,0.266,3.48,0.36,0],
+ [33,6,26.4522,-0.3207,0.1425,1,-1.7137,0,0,5,2.44,0.269,3.69,0.39,0],
+ [34,6,24.6911,0.7934,-0.092,-1,2.2,0,0,5,1.95,0.256,4.05,0.44,0],
+ [35,3,22.7385,0.2923,-0.8189,-1,0.9421,-0.0169,0.323,4,2.01,0.279,4.16,0.35,0],
+ [36,3,25.5174,-0.8346,-0.0902,-1,2.2,0.1092,-0.5554,4,2.3,0.281,3.35,0.34,0],
+ [37,3,27.0007,0.0552,-0.2022,-1,1.8361,0.2055,-0.9256,5,2.13,0.274,3.87,0.36,0],
+ [38,3,24.633,1.0426,-0.1943,-1,2.2,0.0839,0.5533,3,2.52,0.276,3.28,0.35,0],
+ [39,3,26.8985,0.5526,-0.1583,-1,2.0175,0.0213,-0.6984,5,1.93,0.278,3.41,0.36,0],
+ [40,3,27.5839,-0.3311,-0.0348,-1,1.4624,0.7239,-0.0933,5,2.2,0.245,3.81,0.35,0],
+ [41,3,24.5631,-0.6893,0.1312,1,-1.8796,0.1059,-0.7526,5,2.09,0.258,3.77,0.39,0],
+ [42,3,32.1777,-0.0752,0.0583,1,-1.9659,0.286,-0.8519,5,2.35,0.276,3.55,0.41,0],
+ [71,10,21.9307,-0.2551,0.7166,1,-1.2306,-0.3492,-1.339,4,2.28,0.278,3.63,0.28,0],
+ [72,10,21.7541,0.5234,-0.7158,-1,1.3143,0.9916,-1.7184,4,2.34,0.274,3.82,0.29,0],
+ [73,10,25.3165,0.0226,-0.2968,-1,2.149,0.0467,-2.0664,5,2.35,0.27,3.98,0.31,0],
+ [74,10,21.4157,-0.3126,0.835,1,-1.2514,-0.717,-2.2186,4,2.17,0.277,3.65,0.35,0],
+ [75,10,26.2707,-0.8199,0.2284,1,2.2,-1.3596,-1.2689,4,2.51,0.263,3.53,0.38,0],
+ [76,10,25.6814,0.3526,-0.3371,-1,2.2,0.7487,-2.0348,5,1.81,0.271,3.63,0.35,0],
+ [77,10,25.7785,0.0509,-0.2023,-1,2.0829,0.1387,-2.7234,5,2.1,0.298,3.39,0.39,0],
+ [43,5,20.7873,0.1617,-0.8964,-1,0.9923,-2.5834,2.4279,4,1.96,0.263,3.96,0.26,0],
+ [44,5,22.9684,-0.667,0.5479,1,-2.0592,-3.3353,-0.8349,4,1.93,0.274,3.99,0.24,0],
+ [45,5,26.442,-0.155,0.5418,1,-1.2267,1.1216,3.4551,4,1.89,0.267,4.11,0.25,0],
+ [46,5,26.5682,0.9089,-0.4518,-1,1.9096,-2.1859,-2.0345,3,2.06,0.265,3.34,0.29,0],
+ [47,5,23.6725,0.4585,-0.5273,-1,1.1891,2.2233,-3.5058,4,3.04,0.271,3.16,0.29,0],
+ [48,5,25.8652,-0.7346,0.3215,1,-1.2332,-3.8342,-0.1206,4,2.16,0.263,3.51,0.32,0],
+ [49,5,26.2694,-0.2154,0.6236,1,-1.6765,-3.2843,-1.9048,4,1.96,0.266,3.94,0.29,0],
  /* the expert kicks: a second visit to every place, for longer, tighter, better defended ones */
- [78,7,30.9832,0.1385,0.0793,-1,1.334,-0.0774,-0.3163,4,2.12,0.266,3.7,0.2,6],
- [79,7,32.2637,-0.3423,1.0794,1,-1.8868,-0.4542,-0.1473,5,2.35,0.264,3.49,0.2,10],
- [80,7,32.7697,-0.0228,-0.1022,-1,2.2,-0.5736,0.2364,5,2.68,0.272,3.69,0.25,0],
+ [78,7,30.5998,0.1385,-0.5967,-1,1.3172,-0.0774,-0.3163,4,2.23,0.271,3.42,0.2,6],
+ [79,7,32.2115,-0.3423,0.9682,1,-2.0117,-0.4542,-0.1473,5,2.54,0.271,3.49,0.2,10],
+ [80,7,32.6712,-0.0228,-0.3431,-1,1.6886,-0.5736,0.2364,5,2.55,0.27,3.81,0.25,0],
  [81,7,33.2111,0.4885,-0.9617,-1,1.5144,-0.3906,-0.3131,4,2.53,0.262,3.71,0.25,9],
- [82,7,34.5115,0.0548,-0.3799,-1,2.2,0.0587,0.679,6,2.41,0.257,4.08,0.25,18],
- [83,0,26.4426,-0.8661,0.8602,1,1.1359,-0.3091,0.4401,4,2.28,0.272,3.47,0.2,0],
- [84,0,25.0002,-0.9949,-0.0956,1,1.0005,0.7838,-0.2414,4,2.75,0.268,3.56,0.2,0],
+ [82,7,34.559,0.0548,-0.4832,-1,1.699,0.0587,0.679,6,2.6,0.258,3.93,0.25,18],
+ [83,0,26.4658,-0.8661,0.9437,1,1.2692,-0.3091,0.4401,4,2.12,0.27,3.63,0.2,0],
+ [84,0,25.0149,-0.9949,0.1211,1,0.7614,0.7838,-0.2414,4,2.83,0.268,3.5,0.2,0],
  [85,0,26.7713,0.9684,-0.283,-1,1.4657,0.4052,0.439,5,3,0.271,3.46,0.25,0],
- [86,0,24.1444,1.0833,-0.4827,-1,2.2,0.4792,-0.691,4,2.65,0.268,3.87,0.25,0],
- [87,0,25.58,-1.1757,0.3267,-1,2.2,-0.5111,-0.5439,4,2.13,0.262,3.65,0.3,0],
- [88,4,20.3804,-0.1003,-0.4994,-1,0.5475,0,0,4,1.99,0.246,3.68,0.2,0],
- [89,4,22.9406,0.4701,0.32,1,-1.0878,0,0,4,2.18,0.246,4.27,0.2,0],
- [90,4,22.0205,0.6748,-0.6194,-1,0.259,0,0,4,3.5,0.25,4.22,0.25,0],
- [91,4,25.161,-0.0294,0.2736,1,-0.5019,0,0,5,3.28,0.232,4.7,0.25,0],
- [92,4,23.489,-0.343,0.4912,1,-1.2745,0,0,5,1.83,0.226,4.93,0.3,0],
- [93,8,20.272,0,-1.6925,-1,0.4724,-0.0422,0.2305,6,1.75,0.253,4.06,0.4,0],
- [94,8,20.6554,0.3471,0.6756,1,-0.6417,0.096,-0.3109,6,1.88,0.254,4.12,0.42,0],
- [95,8,22.3693,-0.248,1.5165,1,-0.5184,-0.051,-0.3519,6,2.37,0.249,4.35,0.44,0],
- [96,8,20.9945,-0.6137,-0.7663,-1,1.2466,-0.0261,0.3945,6,1.81,0.255,4.09,0.46,0],
- [97,8,21.022,0.0834,-1.1457,-1,0.2857,0.2056,-0.15,7,1.75,0.235,4.65,0.5,0],
- [98,1,27.996,0.6783,-0.4046,-1,1.347,0.2816,0.4947,4,2.45,0.267,3.53,0.3,0],
+ [86,0,23.7425,1.0833,-0.5024,-1,2.2,0.4792,-0.691,4,2.76,0.268,3.72,0.25,0],
+ [87,0,24.8954,-1.1757,0.034,-1,2.2,-0.5111,-0.5439,4,2.2,0.268,3.65,0.3,0],
+ [88,4,20.7176,-0.1003,-0.8704,-1,0.5937,0,0,4,1.98,0.243,3.67,0.2,0],
+ [89,4,22.6249,0.4701,0.6475,1,-1.1738,0,0,4,2.1,0.248,4.37,0.2,0],
+ [90,4,21.9717,0.6748,-0.8586,-1,0.4034,0,0,4,3.5,0.252,4.24,0.25,0],
+ [91,4,25.161,-0.0294,0.4861,1,-0.5019,0,0,5,3.28,0.232,4.7,0.25,0],
+ [92,4,23.4411,-0.343,0.6697,1,-1.1847,0,0,5,1.9,0.228,4.91,0.3,0],
+ [93,8,20.5339,0,-1.1919,-1,0.748,-0.0422,0.2305,6,1.75,0.252,4.05,0.4,0],
+ [94,8,20.6706,0.3471,0.742,1,-0.6298,0.096,-0.3109,6,1.89,0.255,4.2,0.42,0],
+ [95,8,22.4073,-0.248,1.1693,1,-0.3621,-0.051,-0.3519,6,2.29,0.247,4.29,0.44,0],
+ [96,8,20.9945,-0.6137,-0.6959,-1,1.1331,-0.0261,0.3945,6,1.81,0.257,4.02,0.46,0],
+ [97,8,21.0211,0.0834,-0.9809,-1,0.2901,0.2056,-0.15,7,1.78,0.237,4.65,0.5,0],
+ [98,1,27.996,0.6783,-0.4546,-1,1.347,0.2816,0.4947,4,2.45,0.267,3.53,0.3,0],
  [99,1,28.8535,-0.5319,0.6917,1,-1.6553,-0.3026,-0.7344,5,2.47,0.264,3.78,0.3,0],
- [100,1,29.3753,-0.9758,0.2205,1,2.2,0.4907,0.485,4,2.07,0.264,3.97,0.3,0],
- [101,1,32.0577,0.7897,0.1876,-1,2.2,0.1938,0.7269,5,2.39,0.253,3.82,0.34,0],
+ [100,1,29.4462,-0.9758,0.2094,1,2.2,0.4907,0.485,4,1.94,0.261,4.01,0.3,0],
+ [101,1,31.9737,0.7897,-0.0105,-1,1.8091,0.1938,0.7269,5,2.37,0.257,3.94,0.34,0],
  [102,1,31.9733,0.9405,-0.3969,-1,2.0456,-0.7728,0.3256,5,2.68,0.254,3.76,0.34,0],
- [103,2,32.2592,-0.165,-0.8236,-1,1.9091,-0.9132,0.7479,5,2.76,0.268,3.53,0.32,0],
- [104,2,34.8652,-0.4148,0.0673,1,1.1722,1.1895,-0.0453,5,2.5,0.277,3.3,0.34,0],
- [105,2,30.7178,0.6302,-0.0056,-1,1.9511,-1.011,-0.1646,5,2.77,0.248,3.8,0.34,0],
+ [103,2,32.6397,-0.165,-0.6989,-1,1.9345,-0.9132,0.7479,5,2.48,0.266,3.42,0.32,0],
+ [104,2,35.4808,-0.4148,-0.0214,1,1.1057,1.1895,-0.0453,5,2.46,0.274,3.16,0.34,0],
+ [105,2,30.5955,0.6302,-0.0338,-1,1.7815,-1.011,-0.1646,5,2.5,0.247,3.77,0.34,0],
  [106,2,31.6377,0.0415,0.7365,1,0.7579,0.9704,-0.8557,5,3.39,0.278,4.14,0.36,0],
- [107,2,35.9282,-0.1993,0.3087,1,2.0391,-0.6523,0.8982,5,2.17,0.25,4.23,0.36,0],
+ [107,2,36.2305,-0.1993,0.2735,1,1.7141,-0.6523,0.8982,5,1.91,0.249,4.28,0.36,0],
  [108,9,26.9477,-0.8909,1.0601,1,-2.1907,-0.7153,-0.6511,4,2.33,0.259,3.98,0.34,0],
- [109,9,25.06,0.9967,-0.0345,-1,1.0139,1.0319,-0.1046,4,2.48,0.26,3.54,0.34,0],
- [110,9,28.0515,0.8311,-0.0416,-1,1.4888,0.7401,-0.949,5,2.61,0.247,4.16,0.36,0],
+ [109,9,25.0212,0.9967,-0.3188,-1,1.1254,1.0319,-0.1046,4,2.5,0.263,3.53,0.34,0],
+ [110,9,27.442,0.8311,-0.0614,-1,1.6531,0.7401,-0.949,5,2.63,0.247,4.09,0.36,0],
  [111,9,24.3028,-1.093,0.5097,1,1.0851,0.6258,-1.1621,4,2.43,0.248,4.33,0.36,0],
  [112,9,23.2914,-1.1425,-0.1447,1,1.9758,-0.5035,-0.8782,5,2.83,0.255,3.82,0.4,0],
- [113,6,24.0507,0.2335,-0.8863,-1,1.4358,0,0,6,2,0.24,4.4,0.42,0],
- [114,6,23.834,0.768,-0.8727,-1,1.2825,0,0,5,1.76,0.238,4.48,0.42,0],
- [115,6,28.0543,0,-0.9458,-1,1.3086,0,0,6,2.64,0.252,4.1,0.44,0],
- [116,6,26.3764,-0.5424,0.9582,1,0.8229,0,0,6,2.09,0.241,4.45,0.46,0],
- [117,6,23.2397,0.2914,-1.0508,-1,0.4805,0,0,7,1.97,0.235,4.82,0.5,0],
- [118,3,30.0608,0.3795,-0.4116,-1,2.0804,0.2236,-0.8041,5,2.11,0.247,4.01,0.42,0],
- [119,3,26.2042,-0.9809,0.9393,1,1.5205,0.2659,0.5759,5,2.12,0.244,4.29,0.42,0],
- [120,3,35.1713,-0.0808,0.7673,1,1.2465,-0.258,0.789,6,2.38,0.254,3.88,0.44,0],
- [121,3,26.1886,0.7481,0.8229,1,0.7033,-0.841,0.0571,6,1.93,0.237,4.15,0.46,0],
+ [113,6,24.5653,0.2335,-0.8836,-1,1.441,0,0,6,1.81,0.235,4.55,0.42,0],
+ [114,6,23.834,0.768,-0.9314,-1,1.2074,0,0,5,1.75,0.235,4.51,0.42,0],
+ [115,6,28.0091,0,-0.818,-1,1.3888,0,0,6,2.65,0.252,4.05,0.44,0],
+ [116,6,26.9223,-0.5424,0.8058,1,0.7298,0,0,6,1.91,0.239,4.58,0.46,0],
+ [117,6,23.3257,0.2914,-0.7114,-1,0.5774,0,0,7,1.93,0.233,4.71,0.5,0],
+ [118,3,29.4202,0.3795,-0.4911,-1,2.2,0.2236,-0.8041,5,2.31,0.254,3.99,0.42,0],
+ [119,3,26.8462,-0.9809,0.7326,1,1.3744,0.2659,0.5759,5,2.08,0.245,4.28,0.42,0],
+ [120,3,35.6506,-0.0808,0.6041,1,1.3203,-0.258,0.789,6,2.25,0.251,4.08,0.44,0],
+ [121,3,25.2363,0.7481,0.5253,1,0.5784,-0.841,0.0571,6,2.09,0.239,4.16,0.46,0],
  [122,3,35.1286,0.0317,0.5167,1,1.8495,-0.6409,-0.631,6,1.99,0.241,3.86,0.46,0],
- [123,10,29.0056,-0.2352,0.4144,1,-1.6314,-0.2872,-1.1984,5,3.5,0.245,4.15,0.42,0],
- [124,10,25.9266,-0.9416,-0.8946,-1,2.2,-1.0539,-0.7671,5,3.5,0.257,4.1,0.42,0],
- [125,10,29.7308,0.081,-0.8219,-1,1.7777,0.1008,-1.2424,6,3.36,0.264,4.2,0.44,0],
- [126,10,26.3314,0.5097,-0.1098,-1,0.6381,0.5965,-1.0671,6,2.54,0.249,3.79,0.46,0],
- [127,10,33.4471,-0.0939,0.3257,-1,1.5497,-0.1227,-1.3032,6,2.54,0.245,4.07,0.48,0],
- [128,5,28.6973,-0.4924,-0.604,-1,1.7502,-1.2341,0.5091,5,3.5,0.26,4.16,0.42,0],
- [129,5,25.5082,1.0522,0.2913,-1,1.6295,0.5615,-1.1869,5,2.04,0.243,3.88,0.44,0],
+ [123,10,29.9157,-0.2352,0.3204,1,-1.1741,-0.2872,-1.1984,5,3.45,0.242,4.33,0.42,0],
+ [124,10,26.4537,-0.9416,-0.529,-1,1.9912,-1.0539,-0.7671,5,3.27,0.255,4.12,0.42,0],
+ [125,10,29.2091,0.081,-0.6964,-1,1.8186,0.1008,-1.2424,6,3.49,0.264,4.35,0.44,0],
+ [126,10,26.3551,0.5097,-0.0592,-1,0.8002,0.5965,-1.0671,6,2.34,0.248,3.98,0.46,0],
+ [127,10,33.7704,-0.0939,0.1914,-1,1.5826,-0.1227,-1.3032,6,2.54,0.243,4.12,0.48,0],
+ [128,5,28.6098,-0.4924,-0.7727,-1,1.8656,-1.2341,0.5091,5,3.17,0.254,4.26,0.42,0],
+ [129,5,25.4571,1.0522,0.1909,-1,1.5914,0.5615,-1.1869,5,2.13,0.242,3.78,0.44,0],
  [130,5,34.647,0.1188,-0.1536,-1,2.2,-0.6974,-1.0452,6,2.85,0.24,3.63,0.46,0],
- [131,5,29.1048,-0.8776,0.4624,1,2.1611,-1.3399,-1.3564,6,2.92,0.252,3.77,0.48,0],
- [132,5,33.7045,-0.2749,-0.8887,-1,1.758,1.4,0.1234,6,2.2,0.241,3.98,0.5,0]].map(([id,p,D,phi,wx,side,kx,wind,wz,n,sweep,react,speed,jump,kids])=>({id,p,n,kids,q:{D,phi,wx,side,kx,wind,wz},st:{...STAGES[p],sweep,react,speed,jump,open:kx>50}}));
+ [131,5,27.8616,-0.8776,0.3644,1,2.2,-1.3399,-1.3564,6,3.24,0.259,3.54,0.48,0],
+ [132,5,34.5947,-0.2749,-0.5657,-1,1.9833,1.4,0.1234,6,2.03,0.24,4.16,0.5,0]].map(([id,p,D,phi,wx,side,kx,wind,wz,n,sweep,react,speed,jump,kids])=>({id,p,n,kids,q:{D,phi,wx,side,kx,wind,wz},st:{...STAGES[p],sweep,react,speed,jump,open:kx>50}}));
 const BOSS={};Object.entries({"6":"The Narrow Angle","13":"The Sea Breeze","20":"The Tightrope","27":"The Long Climb","34":"The Great Wall","42":"The Thunderbolt","49":"The Eye of the Storm","56":"The Family Wall","63":"Last Goal Wins","70":"Over the Edge","77":"Clear for Take-off","82":"The Long Walk","87":"The Letterbox","92":"The Cat","97":"The Barricade","102":"The Far Corner","107":"The Summit","112":"The Ledge","117":"The Locked Door","122":"The Cannon","127":"Full Steam","132":"The Impossible Kick"}).forEach(([id,t])=>BOSS[LEVELS.findIndex(l=>l.id===+id)]=t);
 const EXPERT=82,THEME=['Long shots','Tight angles','The super keeper','Six in the wall','Wide and long','Thin air','Tight corners','No way through','Under the lights','Into the wind','Everything at once'];/* the second visits start after this many kicks, five at each place */
 const CHILD=1000,kickAt=i=>{const L=LEVELS[i];return{...L.q,n:L.n,st:L.st,look:Array.from({length:L.n},(_,q)=>q*7+L.id+(L.kids>>q&1?CHILD:0))}};
@@ -665,6 +669,7 @@ const aimX=(d,k)=>d*8.5*Math.max(1,Math.pow(k.D/22,.75));
 
 /* ---- Save data ---- */
 let save={at:0,tries:0,sound:false};/* at: the furthest kick reached. tries: goes taken at it */try{save=Object.assign(save,JSON.parse(localStorage.fantasista||'{}'))}catch(e){}if(!(save.v>=2)){/* the path grew from 50 kicks to 78: keep the same place on it */const a=save.at|0;save.at=a>=50?EXPERT:a>0?LEVELS.findIndex(l=>l.id===a):0;save.v=3}else if(save.v===2){/* four training kicks were added at the start */save.at=save.at>0?save.at+LESSON.length:0;save.v=3}save.at=Math.max(0,Math.min(LEVELS.length,save.at|0));
+const buzz=p=>{if(save.buzz!==false)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};/* the phone's vibration, unless it is turned off */
 const store=()=>{try{localStorage.fantasista=JSON.stringify(save)}catch(e){}};
 
 /* ---- Pitch geometry ----
@@ -698,16 +703,18 @@ const G0=9.8,AIRK=.053,dragOf=v=>.2+.25/(1+Math.exp((v-11)/1.3)),liftOf=S=>.4375
  LOW=2,HIGH=32,loftOf=a=>mix(LOW,HIGH,a.h)*Math.PI/180,/* launch angle, in degrees */
  SPIN0=70,SPIN1=32,/* full curve in radians a second, at no power and at full power: 11 turns a second down to 5. The harder it is struck, the less it can be made to spin. It is all sidespin, so only gravity and drag bring it down */
  WINDV=4.47;/* k.wind and k.wz are in tens of miles an hour */
+/* The wind pushes the ball and slows or hurries it, but the spin grips as it would in still air. In real air a wind in your face makes the
+   ball curl more, enough to beat a wind across that is holding it back, and that reads as the wind blowing the wrong way. */
 /* The push of the air on a ball moving at v and spinning about W, with the wind w along the ground: [across, up, along] in m/s2 */
-function airPush(v0,v1,v2,W,wx,wz){const x=v0-wx,z=v2-wz,sp=Math.hypot(x,v1,z)||1e-6,d=-AIRK*dragOf(sp)*sp,n=Math.hypot(W[0],W[1],W[2]),m=n>1e-6?AIRK*liftOf(.11*n/sp)*sp/n:0;
- return[d*x+m*(W[1]*z-W[2]*v1),d*v1+m*(W[2]*x-W[0]*z),d*z+m*(W[0]*v1-W[1]*x)]}
+function airPush(v0,v1,v2,W,wx,wz){const x=v0-wx,z=v2-wz,sp=Math.hypot(x,v1,z)||1e-6,d=-AIRK*dragOf(sp)*sp,n=Math.hypot(W[0],W[1],W[2]),g=Math.hypot(v0,v1,v2)||1e-6,m=n>1e-6?AIRK*liftOf(.11*n/g)*g/n:0;
+ return[d*x+m*(W[1]*v2-W[2]*v1),d*v1+m*(W[2]*v0-W[0]*v2),d*z+m*(W[0]*v1-W[1]*v0)]}
 const spinOf=a=>{const n=mix(SPIN0,SPIN1,a.p)*a.w;return[0,n,0]};
 /* One whole flight. T is when it would have covered the distance to the goal with no wind, and everything else counts time in fractions of
    that. land is when it first comes down, x when it crosses the goal line (0 if it never does). The last few are kept. */
 const FLIGHTS=[],MAXN=14*HZ,SLOTS=Array.from({length:14},()=>new Float64Array(MAXN*6+12));let flightAt=-1;
 function flightOf(a,k,calm){const wx=calm?0:k.wind||0,wz=calm?0:k.wz||0;for(const q of FLIGHTS)if(q.h===a.h&&q.d===a.d&&q.w===a.w&&q.p===a.p&&q.D===k.D&&q.phi===k.phi&&q.wx===wx&&q.wz===wz)return q;
  const q={h:a.h,d:a.d,w:a.w,p:a.p,D:k.D,phi:k.phi,wx,wz,T:wx||wz?flightOf(a,k,true).T:0,land:0,x:0,n:0,P:null},tx=aimX(a.d,k),L=Math.hypot(tx,k.D),V=speedOf(a),el=loftOf(a),f=V*Math.cos(el),cs=Math.cos(k.phi),sn=Math.sin(k.phi),dt=1/HZ,h=dt/2,at=flightAt=(flightAt+1)%SLOTS.length,P=SLOTS[at];FLIGHTS.length>at&&(FLIGHTS[at]={});/* the oldest one makes way */
- const S=spinOf(a);let W0=S[0],W1=S[1],W2=S[2],n0=Math.hypot(W0,W1,W2),ex=0,ey=0,ez=0,x=0,y=.11,z=0,u=f*tx/L,v=V*Math.sin(el),w=f*k.D/L,down=false;const ax=wx*WINDV,az=wz*WINDV,push=(v0,v1,v2)=>{/* airPush again, written out without making anything new: this runs hundreds of times a frame */const X=v0-ax,Z=v2-az,sp=Math.sqrt(X*X+v1*v1+Z*Z)||1e-6,d=-AIRK*dragOf(sp)*sp,m=n0>1e-6?AIRK*liftOf(.11*n0/sp)*sp/n0:0;ex=d*X+m*(W1*Z-W2*v1);ey=d*v1+m*(W2*X-W0*Z)-G0;ez=d*Z+m*(W0*v1-W1*X)};
+ const S=spinOf(a);let W0=S[0],W1=S[1],W2=S[2],n0=Math.hypot(W0,W1,W2),ex=0,ey=0,ez=0,x=0,y=.11,z=0,u=f*tx/L,v=V*Math.sin(el),w=f*k.D/L,down=false;const ax=wx*WINDV,az=wz*WINDV,push=(v0,v1,v2)=>{/* airPush again, written out without making anything new: this runs hundreds of times a frame */const X=v0-ax,Z=v2-az,sp=Math.sqrt(X*X+v1*v1+Z*Z)||1e-6,d=-AIRK*dragOf(sp)*sp,g=Math.sqrt(v0*v0+v1*v1+v2*v2)||1e-6,m=n0>1e-6?AIRK*liftOf(.11*n0/g)*g/n0:0;ex=d*X+m*(W1*v2-W2*v1);ey=d*v1+m*(W2*v0-W0*v2)-G0;ez=d*Z+m*(W0*v1-W1*v0)};
  let i=0;for(;i<MAXN;i++){const o=i*6;P[o]=x;P[o+1]=y;P[o+2]=z;P[o+3]=u;P[o+4]=v;P[o+5]=w;const t=i*dt;if(!q.T&&z>=k.D)q.T=t-(z-k.D)/w;if(!q.x&&-x*sn+(z-k.D)*cs>=0)q.x=Math.max(t,dt);if(q.T&&t>q.T&&q.land&&(q.x?t>q.x+Math.max(.35,.16*q.T):z>k.D*1.6)){i++;break}
   push(u,v,w);const u1=u+ex*h,v1=v+ey*h,w1=w+ez*h;push(u1,v1,w1);x+=u1*dt;y+=v1*dt;z+=w1*dt;u+=ex*dt;v+=ey*dt;w+=ez*dt;
   if(y<=.11&&v<=0){y=.11;if(!q.land)q.land=t+dt;if(!down){down=true;W0*=.3;W1*=.3;W2*=.3;n0*=.3}/* the ground takes most of the spin */if(v<-.5){v*=-.5;u*=.86;w*=.86}else{v=0;const sp=Math.hypot(u,w),n=Math.max(0,sp-1.2*dt);u*=n/sp;w*=n/sp}if(w<4.5)w=4.5/* it always gets there in the end */}}
@@ -727,6 +734,8 @@ const drift=(a,k,s,calm)=>{const e=path(a,k,s,calm);return e.x-e.z*aimX(a.d,k)/k
 function wallS(a,k){const q=flightOf(a,k);return q.wall||(q.wall=whenOf(q,(x,z)=>z-WALLZ)/q.T)}
 /* A straight line along the ground: where it meets the goal line, t metres from the middle */
 function cross(A,k){const sn=Math.sin(k.phi),cs=Math.cos(k.phi),b=cs*k.D-sn*A,s=b>0?clamp(cs*k.D/b,.3,1.5):1.5;return{s,t:offGoal(A*s,k.D*s,k).t}}
+/* How far the end of the wall reaches past the line from the ball to the post it guards. A real wall puts its end man just outside that line. */
+const pastPost=k=>{const p=onGoal(k.side*HW,0,k);return k.side*(k.wx-p.x/p.z*WALLZ)+k.n*GAP/2};
 /* This shot's meeting with the goal line. s is the fraction of the flight, t metres along the line. */
 function hits(a,k,calm){const q=flightOf(a,k,calm);if(!q.g){const cs=Math.cos(k.phi),sn=Math.sin(k.phi),t=q.x?whenOf(q,(x,z)=>-x*sn+(z-k.D)*cs):Math.min(1.8*q.T,(q.n-1)/HZ-.01),e=spotAt(q,t);q.g={s:t/q.T,t:offGoal(e.x,e.z,k).t}}return{...q.g}}
 /* How much ground the ball covers in one whole T at the pace it has at s, so u/runOf is a distance in metres turned into flight fraction */
@@ -1047,14 +1056,14 @@ const aim=()=>({h:val[0],d:val[1]*2-1,w:val[2]*2-1,p:val[3]});
 const onGoalV=(t,d)=>{const p=onGoal(t,d,K);return{x:p.x,z:p.z-K.D}};
 function land(){const k=R.kind,p=path(aim(),K,R.s),q=path(aim(),K,R.s-.02),dt=.02*K.T,v={x:(p.x-q.x)/dt,y:(p.y-q.y)/dt,z:(p.z-q.z)/dt};
  let t='',sub='';
- if(k==='goal'){t=R.dfl?'Deflected in!':R.via?'In off the keeper!':R.sim?'Goal off the '+R.sim.hit+'!':R.top?'Top corner!':'Goal!';sub=(R.dfl?(R.dfl.sim.tB>=0&&R.dfl.sim.tB<R.dfl.sim.tG?'Off the wall, and the keeper could not keep it out':R.dfl.dived?'Off the wall, with the keeper going the other way':'Off the wall and past the keeper'):R.via?(R.sim.own?'He got a touch but could not keep it out':'Off the keeper, off the '+R.sim.hit+' and in'):lesson()?lesson()[5]:R.beat>0?'Beat the keeper by '+keeperCm(R)+' cm':'The '+(R.sim?R.sim.hit:'swerve')+' took it past the keeper');vel={x:v.x*.5,y:v.y*.4,z:v.z};roar(1);confetti()}
+ if(k==='goal'){t=R.dfl?'Deflected in!':R.via?'In off the keeper!':R.sim?'Goal off the '+R.sim.hit+'!':R.top?'Top corner!':'Goal!';sub=(R.dfl?(R.dfl.sim.tB>=0&&R.dfl.sim.tB<R.dfl.sim.tG?'Off the wall, and the keeper could not keep it out':R.dfl.dived?'Off the wall, with the keeper going the other way':'Off the wall and past the keeper'):R.via?(R.sim.own?'He got a touch but could not keep it out':'Off the keeper, off the '+R.sim.hit+' and in'):lesson()?lesson()[5]:K.st.open?'Into the empty net':R.beat>0?'Beat the keeper by '+keeperCm(R)+' cm':'The '+(R.sim?R.sim.hit:'swerve')+' took it past the keeper');vel={x:v.x*.5,y:v.y*.4,z:v.z};roar(1);confetti()}
  else{
   if(k==='wall'){const d=R.dfl,w=path(aim(),K,wallS(aim(),K)),m=wallMiss(w.x,w.y,K),cm=Math.max(1,Math.round(m.d*100))+' cm '+m.t;t=d.how==='post'||d.how==='bar'?'Off the '+d.how+'!':d.how==='over'||d.how==='wide'?'Deflected':'Blocked';sub=t==='Blocked'?cm:'Off the wall and '+(d.how==='over'?'over':d.how==='wide'?'wide':'onto the '+d.how)+'. It was '+cm;vel=null}
   if(k==='save'){t='Saved';sub=R.dfl?'After a deflection off the wall':R.via?(R.sim.near?'Off the keeper and '+Math.max(1,Math.round(R.sim.near.gap*100))+' cm past the '+R.sim.near.w:'Off the keeper, then off the '+R.sim.hit):R.plan.held?'Caught, with '+keeperCm(R)+' cm to spare':R.part==='glove'||R.part==='arm'?'The keeper had '+keeperCm(R)+' cm to spare':'Blocked with his '+(R.part==='leg'?'legs':R.part);thud()}
   if(k==='post'){t=R.sim.line&&!R.sim.wide&&(R.sim.down||R.sim.shy<.15)?'Not over the line!':'Off the '+R.sim.hit+'!';sub=R.sim.line&&!R.sim.wide?(R.sim.down?'Down off the bar, ':'Off the '+R.sim.hit+', ')+Math.max(1,Math.round(R.sim.shy*100))+' cm from crossing':R.sim.short<.6?Math.max(1,Math.round(R.sim.short*100))+' cm from a goal':'So close'}
   if(k==='miss'){t=R.near?'Just wide!':'Missed';if(R.f.y>GH+.13){t=R.near?'Just over!':'Over the bar';sub=K.wz>.5?'The wind behind carried it':val[3]>.6?'Less power brings it down sooner':'Try a lower launch angle'}else sub=Math.abs(K.wind)>.3&&Math.sign(K.wind)===Math.sign(R.f.x)?'The wind took it':'Aim closer to the goal';vel=v}
   roar(0)}
- if(!calm)shake=k==='miss'||(R.dfl&&k!=='goal')?0:.25;/* a touch off the wall has already been felt, when it happened */if(S.side){S.won=k==='goal';S.side.res[S.side.i]=S.won}else if(!S.demo&&S.path){S.tries++;S.won=k==='goal';if(S.kick===save.at){if(S.won){save.at++;save.tries=0}else save.tries=S.tries;store()}}try{navigator.vibrate&&navigator.vibrate(k==='goal'?[30,40,60]:30)}catch(e){}
+ if(!calm)shake=k==='miss'||(R.dfl&&k!=='goal')?0:.25;/* a touch off the wall has already been felt, when it happened */if(S.side){S.won=k==='goal';S.side.res[S.side.i]=S.won}else if(!S.demo&&S.path){S.tries++;S.won=k==='goal';if(S.kick===save.at){if(S.won){save.at++;save.tries=0}else save.tries=S.tries;store()}}buzz(k==='goal'?[30,40,60]:30)
  R.said=[t,sub];shout(t,sub);go('after')}
 /* A miss: the very same kick again. A goal: hop to the next stone, then straight into that kick. */
 function next(){if(S.side){if(S.side.i>=4)return sideEnd();S.side.i++;return newKick()}if(S.demo||!S.path)return home();if(!S.won)return newKick();
@@ -1112,7 +1121,7 @@ const medal=(n,lock)=>`<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M11 
 function drawSides(at){document.querySelectorAll('.sd').forEach(e=>{const z=+e.dataset.z,lock=at<=+e.dataset.j,b=bestOf(z),k=lock+'/'+b;if(e.dataset.k===k)return;e.dataset.k=k;e.disabled=lock;e.dataset.m=lock?'lk':b>=3?b:0;e.innerHTML=medal(b,lock);e.setAttribute('aria-label',placeOf(z)+' challenge, '+(lock?'locked':b>=3?MEDALS[b]:'not passed yet'));e.nextElementSibling.textContent=lock?'':b>=3?MEDALS[b]:'5 kicks'})}
 /* A new spot made from one of the place's own kicks: mirrored or not, nearer or further, more or less to the side, with the wall and keeper moved to suit */
 function sideKick(i){const b=kickAt(i),L=LEVELS[i],t0=cross(b.wx/WALLZ*b.D,b).t;let k=null;for(let q=0;q<60&&!k;q++){const m=Math.random()<.5?-1:1,e=q<50?1:0,phi=m*clamp(b.phi+e*rnd(-9,9)*Math.PI/180,-1.17,1.17),D=Math.max(b.D+e*rnd(-1.8,1.5),Math.min(17/Math.cos(phi),20.8/Math.max(.01,Math.abs(Math.sin(phi))))+.2),c={...b,D,phi,side:b.side*m,lv:i};
-  if(b.st.back&&((D+8.5)*Math.sin(Math.abs(phi)+.02)>31||(D+8.5)*Math.cos(phi)>44))continue;const g=onGoal(t0*m,0,c);c.wx=g.x/g.z*WALLZ;c.kx=clamp(b.kx*m+rnd(-.2,.2),-2.2,2.2);
+  if(b.st.back&&((D+8.5)*Math.sin(Math.abs(phi)+.02)>31||(D+8.5)*Math.cos(phi)>44))continue;const g=onGoal(t0*m,0,c);c.wx=g.x/g.z*WALLZ;if(c.side&&c.n)c.wx+=c.side*Math.max(0,.2-pastPost(c));c.kx=clamp(b.kx*m+rnd(-.2,.2),-2.2,2.2);
   const w=Math.hypot(b.wind,b.wz),a=Math.atan2(b.wz,b.wind*m)+rnd(-.5,.5);c.wind=w*Math.cos(a);c.wz=w*Math.sin(a);if(L.p===10){c.wind=w*Math.sin(phi);c.wz=-w*Math.cos(phi)}for(const p of['D','phi','wx','kx','wind','wz'])c[p]=+c[p].toFixed(4);k=c}return k||{...b,lv:i}}
 function startSide(z){let to=z;while(to<LEVELS.length-1&&LEVELS[to+1].p===LEVELS[z].p)to++;const bank=[];for(let i=z;i<to;i++)bank.push(i);for(let i=bank.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bank[i],bank[j]]=[bank[j],bank[i]]}
  const ks=Array.from({length:5},(_,i)=>sideKick(bank[i%bank.length]));S={stage:LEVELS[z].p,kick:ks[0].lv,tries:0,path:false,side:{z,ks,i:0,res:[]}};$('home').hidden=$('end').hidden=true;newKick()}
@@ -1173,7 +1182,7 @@ function heart(dt){real+=dt;/* dt is real time; returns how fast the game should
  if(zoom){drama.z+=(zoom-drama.z)*Math.min(1,dt*5);drama.z0=drama.z;drama.u=0}else if(drama.z){/* pulling back out: eased at both ends, with the speed of play coming back along with it */drama.u=Math.min(1,(drama.u||0)+dt/1.05);const u=drama.u;drama.z=u<1?(drama.z0||drama.z)*(1-u*u*u*(u*(u*6-15)+10)):0;if(phase==='after'&&!live)rate=Math.min(rate,mix(1,.03,drama.z))}
  if(zoom){drama.t-=dt;if(drama.t<=0){drama.t=drama.gap;drama.gap=Math.max(.36,drama.gap*.86);drama.beat=1;thump()}}
  drama.beat=Math.max(0,drama.beat-dt*2.6);document.documentElement.classList.toggle('drama',!!zoom);return rate}
-const thump=()=>{for(const[at,v]of[[0,1],[.15,.7]]){tone(120,48,.17,.9*v,'sine',at);tone(210,70,.07,.25*v,'triangle',at)}try{navigator.vibrate&&navigator.vibrate([35,90,25])}catch(e){}};
+const thump=()=>{for(const[at,v]of[[0,1],[.15,.7]]){tone(120,48,.17,.9*v,'sine',at);tone(210,70,.07,.25*v,'triangle',at)}buzz([35,90,25])};
 /* The margin, in words: against the keeper if he was the close one, otherwise against the frame of the goal */
 function margins(){const o=R,cm=v=>Math.max(1,Math.round(Math.abs(v)*100))+' cm',l=closes(o),many=l.length>1;
  return l.map(e=>{if(e.near){const q=o.sim.key;return{big:cm(o.sim.near.gap),sub:e.w==='bar'?(q.y>GH+PR?'over the bar':'from the bar'):Math.abs(q.x)>HW+PR?'outside the post':'from the post'}}if(e.hit&&e.w==='keeper')return{big:'In',sub:'off the keeper'};if(o.via&&e.w==='keeper'&&(o.kind==='goal'||o.spare>TIGHT))return{big:'Off',sub:'the keeper'};if(e.w==='keeper')return{big:keeperCm(o)+' cm',sub:o.kind==='save'?'from beating the keeper':o.beat>0?'past the keeper':o.kind==='goal'?"inside the keeper's reach":'from beating the keeper'};
@@ -1269,7 +1278,7 @@ function dflFx(t){const d=R.dfl,z=d.sim;if(!d.felt){d.felt=true;thud();if(!calm)
 function step(dt){now+=dt;pt+=dt;if(phase==='dir'&&pt>1.8&&$('say').textContent)$('say').textContent='';/* the boss kick's name has been read */const on={height:0,dir:1,swerve:2,power:3}[phase];
  if(on!==undefined)val[on]=.5-.5*Math.cos(pt/K.st.sweep*TAU+(on===1?.35:Math.PI/2));/* direction sweeps from far left, already on the move in its first frame; the others start in the middle */
  if(phase==='wind'&&pt>=SETTLE)go('run');
- if(phase==='run'&&pt>=.5){R=resolve(aim(),K);if(!R.sim&&!R.dfl&&(R.kind==='goal'||R.kind==='miss'))R.roll=rollOf(aim(),K,R);if(!R.dfl){const out=R.kind==='miss'||(R.kind==='post'&&R.beat>0)/* it did not go in and he did not have it covered: the card gives the nearest he really was to the ball */,m=(!out&&R.meet)||(R.kind==='goal'&&!R.sim?R.meet=keeperMeets(aim(),K,R.plan,R.f.s,9):out?R.meet=keeperNearest(aim(),K,R.plan,R.kind==='post'?R.s:R.f.s+.3/K.D):null);if(out&&m)R.air=Math.max(.01,m.gap);const u=m?m.u:R.f.s;if(m&&!m.hit&&R.kind==='goal'&&!R.sim)R.clear=Math.max(.01,m.gap);R.pose=keeperPose(R.plan,K,K.T*u);R.kb=m?m.ball:[R.f.x,R.f.y,0]}drama.on=closeCall(R);R.fired=drama.on;drama.t=0;drama.gap=.62;tone(180,55,.14,.4+val[3]*.6);noise(1500,.1,.4,.005);go('fly')}
+ if(phase==='run'&&pt>=.5){R=resolve(aim(),K);if(!R.sim&&!R.dfl&&(R.kind==='goal'||R.kind==='miss'))R.roll=rollOf(aim(),K,R);if(!R.dfl){const out=R.kind==='miss'||(R.kind==='post'&&R.beat>0)/* it did not go in and he did not have it covered: the card gives the nearest he really was to the ball */,m=(!out&&R.meet)||(R.kind==='goal'&&!R.sim?R.meet=keeperMeets(aim(),K,R.plan,R.f.s,9):out?R.meet=keeperNearest(aim(),K,R.plan,R.kind==='post'?R.s:R.f.s+.3/K.D):null);if(out&&m)R.air=Math.max(.01,m.gap);const u=m?m.u:R.f.s;if(m&&!m.hit&&R.kind==='goal'&&!R.sim)R.clear=Math.max(.01,m.gap);R.pose=keeperPose(R.plan,K,K.T*u);R.kb=m?m.ball:[R.f.x,R.f.y,0]}drama.on=save.slow!==false&&closeCall(R);R.fired=drama.on;drama.t=0;drama.gap=.62;tone(180,55,.14,.4+val[3]*.6);noise(1500,.1,.4,.005);go('fly')}
  if(phase==='fly'){const s=Math.min(pt/K.T,R.s),p=path(aim(),K,s);ball={...p,r:ball.r+(aim().w||.3)*dt*22};{const l=trail[trail.length-1];if(!l||Math.hypot(p.x-l.x,p.y-l.y,p.z-l.z)>.16)trail.push(p)}if(trail.length>16)trail.shift();if(pt/K.T>=R.s){if(R.dfl){/* off the wall: follow where it really goes until the result is known */const d=R.dfl,t=pt-K.T*R.s,q=simAt(d.sim,t),e=onGoal(q[0],q[2],K);ball={x:e.x,y:q[1],z:e.z,r:ball.r};{const l=trail[trail.length-1];if(!l||Math.hypot(ball.x-l.x,ball.y-l.y,ball.z-l.z)>.16)trail.push({...ball})}netHits(d.sim,t);dflFx(t);if(t>=d.tC){land();pt=Math.max(0,t-d.tC)}}else if(!R.sim)land();else{/* off the frame: follow the real bounce until it is in or out */
    const t=pt-K.T*R.s,q=simAt(R.sim,t),e=onGoal(q[0],q[2],K);ball={x:e.x,y:q[1],z:e.z,r:ball.r};netHits(R.sim,t);trail.splice(0,2);if(R.via&&!R.felt){R.felt=true;thud()}if(!R.rang&&t>=(R.sim.tw||0)){R.rang=true;if(!R.sim.own&&!R.sim.near)ping();if(!R.sim.near){thud();if(!calm)shake=.08}}if(t>=callT(R)){land();pt=Math.max(0,t-callT(R))/* no part of a frame lost, so the ball keeps its pace */}}}}
  if(phase==='after'){trail.shift();const tr=R.sim||R.roll||(R.dfl&&R.dfl.sim);if(tr){const t=callOf(R)+pt;if(R.dfl)dflFx(t);const q=simAt(tr,t),e=onGoal(q[0],K.st.back&&q[2]>K.st.back?K.st.back-3*(1-Math.exp(-(q[2]-K.st.back)*.13)):q[2],K);ball={x:e.x,y:q[1],z:e.z,r:ball.r};netHits(tr,t)}else if(R&&R.kind==='save'&&R.plan.held){/* caught: it stays in his hands */const s=keeperState(R.plan,K,K.T*R.s+pt),m=v3(s.ha[0],s.ha[1],.5),e=onGoal(m[0],-m[2]-.08,K);ball={x:e.x,y:Math.max(.11,m[1]),z:e.z,r:ball.r}}else if(vel){vel.y-=9.8*dt;ball.x+=vel.x*dt;ball.y+=vel.y*dt;ball.z+=vel.z*dt;ball.r+=vel.x*dt*3;if(ball.y<.11){ball.y=.11;vel.y*=-.55;vel.x*=.8;vel.z*=.8}}}
@@ -1286,7 +1295,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=134,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=136,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:`kick ${l.kick+1} of ${l.path?LEVELS.length:5}`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
@@ -1315,8 +1324,15 @@ let menuDraws=0;const paused=()=>!$('mn').hidden;
 function openMenu(){if(live||paused())return;audio();const b=S.path&&BOSS[S.kick],nm=STAGES[S.stage].name,sd=S.side,sh=S.demo||!S.path&&!sd;$('mnh').textContent=b||nm;$('mns').textContent=sd?'Challenge, kick '+(sd.i+1)+' of 5. '+sd.res.filter(Boolean).length+' scored so far':sh?'Shared shot':(b?nm+', boss kick '+(S.kick+1):'Kick '+(S.kick+1)+(S.kick>=EXPERT?', '+THEME[(S.kick-EXPERT)/5|0].toLowerCase():' of '+LEVELS.length))+'. '+(phase==='after'?S.tries+(S.tries===1?' try':' tries')+' so far':'Try '+(S.tries+1));
  $('mnl').innerHTML=aspects(K).map(([a,t,n])=>`<li><span><b>${a}</b>${t}</span><i data-n="${n}" role="img" aria-label="${n} out of 5">${[1,2,3,4,5].map(q=>`<u${q<=n?' class="on"':''}></u>`).join('')}</i></li>`).join('');
  $('mnr').hidden=sh;$('mnr').textContent=sd?'Start again':'Restart kick';$('rpi').hidden=!last;$('quit').style.gridColumn=sh!==!last?'1/-1':'';$('mn').hidden=false;$('mnx').focus({preventScroll:true})}
-const dlgOpen=()=>!$('sd').hidden||!$('ps').hidden||!$('sc').hidden||paused(),closeDlg=()=>{if(!$('sc').hidden){$('sc').hidden=true;if($('sc').dataset.done)sideHome(+$('sc').dataset.z);return}const p=!$('ps').hidden;$('sd').hidden=$('ps').hidden=$('mn').hidden=true;if(p){$('pst').blur();size()}};
-$('psb').onclick=()=>{audio();$('ps').hidden=false;checkPaste();$('pst').focus();$('pst').select()};$('pst').oninput=checkPaste;$('psx').onclick=closeDlg;$('psg').onclick=()=>{const o=readShot($('pst').value);if(o.err)return checkPaste();closeDlg();loadShot(o)};
+/* ---- The menu on the start screen: which version this is, and the settings ---- */
+const SETS=[['hs1','Sound',()=>!mute,v=>{mute=!v;save.sound=v;sndLabel()}],['hs2','Vibration',()=>save.buzz!==false,v=>{save.buzz=v;if(v)buzz(30)}],['hs3','Slow motion',()=>save.slow!==false,v=>{save.slow=v}]];
+let sure=0;function homeSets(){for(const[i,n,on]of SETS){$(i).textContent=n+': '+(on()?'on':'off');$(i).setAttribute('aria-pressed',on())}$('hrs').textContent=sure?'Tap again to erase everything':'Start again from kick 1';$('hrs').classList.toggle('sure',!!sure);$('hrs').hidden=!save.at&&!save.tries&&!Object.keys(save.medals||{}).length}
+function homeMenu(){if(phase!=='home')return;audio();sure=0;const n=Object.keys(save.medals||{}).length,at=save.at;$('hmv').textContent='Version '+VER;$('hmp').textContent=(at>=LEVELS.length?'All '+at+' kicks scored':at+' of '+LEVELS.length+' kicks scored')+', '+(n||'no')+(n===1?' medal':' medals')+' won';homeSets();$('hm').hidden=false;$('hmx').focus({preventScroll:true})}
+$('ver').textContent='Version '+VER;$('hmb').onclick=homeMenu;$('hmx').onclick=()=>closeDlg();$('hm').onclick=e=>{if(e.target===$('hm'))closeDlg()};
+for(const[i,,on,set]of SETS)$(i).onclick=()=>{set(!on());store();audio();homeSets()};
+$('hrs').onclick=()=>{if(!sure){sure=1;return homeSets()}save.at=save.tries=0;save.medals={};store();closeDlg();home()};
+const dlgOpen=()=>!$('hm').hidden||!$('sd').hidden||!$('ps').hidden||!$('sc').hidden||paused(),closeDlg=()=>{if(!$('sc').hidden){$('sc').hidden=true;if($('sc').dataset.done)sideHome(+$('sc').dataset.z);return}const p=!$('ps').hidden;$('sd').hidden=$('ps').hidden=$('mn').hidden=$('hm').hidden=true;if(p){$('pst').blur();size()}};
+$('psb').onclick=()=>{audio();$('hm').hidden=true;$('ps').hidden=false;checkPaste();$('pst').focus();$('pst').select()};$('pst').oninput=checkPaste;$('psx').onclick=closeDlg;$('psg').onclick=()=>{const o=readShot($('pst').value);if(o.err)return checkPaste();closeDlg();loadShot(o)};
 function openData(){if(!last)return;$('sdt').value=shotText(last);$('sd').hidden=false;copyData()}
 function copyData(){const t=$('sdt'),ok=()=>$('sdm').textContent='Copied. Paste it into the chat.',no=()=>$('sdm').textContent='Copying is blocked here. Take a screenshot, or hold the text to copy it.';t.focus({preventScroll:true});t.select();t.setSelectionRange(0,t.value.length);let done=false;try{done=document.execCommand('copy')}catch(e){}
  if(done)ok();else no();try{navigator.clipboard.writeText(t.value).then(ok,()=>{})}catch(e){}t.setSelectionRange(0,0);t.blur()}
@@ -1337,5 +1353,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 /* Installed-app extras: work offline, and offer to install */
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 {let ask=null;const b=document.getElementById('inst');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});b.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice.catch(()=>{});ask=null;b.hidden=true};addEventListener('appinstalled',()=>{b.hidden=true})}
+/* Check for updates: fetches the newest version now, instead of the next time the app is opened */
+if('serviceWorker' in navigator){const u=document.getElementById('upd');u.hidden=false;let busy=false;u.onclick=async()=>{if(busy)return;busy=true;u.textContent='Checking…';try{const g=await navigator.serviceWorker.getRegistration();if(!g)throw 0;await g.update();const w=g.installing||g.waiting;if(!w){u.textContent='You have the latest version'}else{u.textContent='Updating…';if(w.state!=='activated')await new Promise((y,n)=>w.addEventListener('statechange',()=>w.state==='activated'?y():w.state==='redundant'&&n()));location.reload();return}}catch(e){u.textContent='Could not check. Are you online?'}busy=false;setTimeout(()=>{u.textContent='Check for updates'},4000)}}
 </script>
 </body></html>
