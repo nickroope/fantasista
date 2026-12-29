@@ -753,7 +753,7 @@ const LEVELS=[
  [131,5,27.8616,-0.8776,0.3644,1,2.2,-1.3399,-1.3564,6,3.24,0.259,3.54,0.48,0],
  [132,5,35.2049,-0.2749,-0.3669,-1,1.8078,1.4,0.1234,6,1.82,0.245,4.11,0.5,0]].map(([id,p,D,phi,wx,side,kx,wind,wz,n,sweep,react,speed,jump,kids])=>({id,p,n,kids,q:{D,phi,wx,side,kx,wind,wz},st:{...STAGES[p],sweep,react,speed,jump,open:kx>50}}));
 const BOSS={};Object.entries({"6":"The Narrow Angle","13":"The Sea Breeze","20":"The Tightrope","27":"The Long Climb","34":"The Great Wall","42":"The Thunderbolt","49":"The Eye of the Storm","143":"The Cup Final","150":"Coach Is Watching","56":"The Family Wall","63":"Last Goal Wins","70":"Over the Edge","77":"Clear for Take-off","82":"The Long Walk","87":"The Letterbox","92":"The Cat","97":"The Barricade","102":"The Far Corner","107":"The Summit","112":"The Ledge","117":"The Locked Door","122":"The Cannon","127":"Full Steam","132":"The Impossible Kick"}).forEach(([id,t])=>BOSS[LEVELS.findIndex(l=>l.id===+id)]=t);
-const EXPERT=96,THEME=['Long shots','Tight angles','The super keeper','Six in the wall','Wide and long','Thin air','Tight corners','No way through','Under the lights','Into the wind','Everything at once'];/* the second visits start after this many kicks, five at each place */
+const EXPERT=96,THEME=['Long shots','Tight angles','The super keeper','Six in the wall','Wide and long','Very long range','Tight corners','No way through','Under the lights','Into the wind','Everything at once'];/* the second visits start after this many kicks, five at each place */
 const CHILD=1000,kickAt=i=>{const L=LEVELS[i];return{...L.q,n:L.n,st:L.st,look:Array.from({length:L.n},(_,q)=>q*7+L.id+(L.kids>>q&1?CHILD:0))}};
 const GAP=.58,KICKS=5/* only for shot data from before the path, when each stage had five */,WALLZ=9.15,HW=3.66,GH=2.44;
 /* Direction meter (-1..1) to metres from the middle of the goal, up to 8.5 m, so you can start the ball far
@@ -1419,7 +1419,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=149,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=150,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:`kick ${l.kick+1} of ${l.path?LEVELS.length:5}`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
