@@ -1246,7 +1246,7 @@ function sideKick(i){const b=kickAt(i),L=LEVELS[i],t0=cross(b.wx/WALLZ*b.D,b).t;
   if(b.st.back&&((D+8.5)*Math.sin(Math.abs(phi)+.02)>31||(D+8.5)*Math.cos(phi)>44))continue;const g=onGoal(t0*m,0,c);c.wx=g.x/g.z*WALLZ;if(c.side&&c.n)c.wx+=c.side*Math.max(0,.2-pastPost(c));c.kx=clamp(b.kx*m+rnd(-.2,.2),-2.2,2.2);
   const w=Math.hypot(b.wind,b.wz),a=Math.atan2(b.wz,b.wind*m)+rnd(-.5,.5);c.wind=w*Math.cos(a);c.wz=w*Math.sin(a);if(L.p===10){c.wind=w*Math.sin(phi);c.wz=-w*Math.cos(phi)}for(const p of['D','phi','wx','kx','wind','wz'])c[p]=+c[p].toFixed(4);k=c}return k||{...b,lv:i}}
 function startSide(z){let to=z;while(to<LEVELS.length-1&&LEVELS[to+1].p===LEVELS[z].p)to++;const bank=[];for(let i=z;i<to;i++)bank.push(i);for(let i=bank.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bank[i],bank[j]]=[bank[j],bank[i]]}
- const ks=Array.from({length:5},(_,i)=>sideKick(bank[i%bank.length]));S={stage:LEVELS[z].p,kick:ks[0].lv,tries:0,path:false,side:{z,ks,i:0,res:[]}};$('home').hidden=$('end').hidden=true;newKick()}
+ /* one meter speed for the whole challenge, the average of the place's own kicks, so all five feel alike */const pace=+(bank.reduce((a,i)=>a+LEVELS[i].st.sweep,0)/bank.length+1e-6).toFixed(2),ks=Array.from({length:5},(_,i)=>{const k=sideKick(bank[i%bank.length]);return{...k,st:{...k.st,sweep:pace}}});S={stage:LEVELS[z].p,kick:ks[0].lv,tries:0,path:false,side:{z,ks,i:0,res:[]}};$('home').hidden=$('end').hidden=true;newKick()}
 const pips=q=>q.ks.map((_,i)=>`<u class="${i>=q.res.length?'':q.res[i]?'g':'m'}"></u>`).join('');
 function sideCard(z,res){const b=bestOf(z),n=res?res.filter(Boolean).length:0,pass=n>=3;$('sc').dataset.z=z;$('sc').dataset.done=res?1:'';$('sch').textContent=res?(pass?MEDALS[n]+'!':'Not this time'):placeOf(z);
  $('scm').innerHTML=res?`<div class="big">${medal(n)}</div><div class="pips">${pips({ks:res,res})}</div>`:[3,4,5].map(e=>`<div class="${b<3||b>=e?'on':''}">${medal(e)}<b>${MEDALS[e]}</b><span>${e} of 5</span></div>`).join('');
@@ -1419,7 +1419,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=146,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=147,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:`kick ${l.kick+1} of ${l.path?LEVELS.length:5}`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
