@@ -38,7 +38,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 .mt{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 7px 10px;font-weight:800;font-size:13px;text-align:center}
 .st{background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:5px 4px 6px;text-align:center;font-weight:700;font-size:13px;line-height:1.2}.st b{display:block;font:400 20px/1.15 var(--disp);color:var(--hot);white-space:nowrap}.st span{display:block}
 #stat{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}#stat .st{font-size:13px;padding-inline:3px}#stat span{font-size:11.5px;line-height:1.15}#stat b{font-size:19px}#kg{display:block;width:100%;height:64px;margin-bottom:2px}#stat #gg{width:calc(100% + 6px);margin-inline:-3px;border-radius:6px 6px 0 0}
-#sp{grid-column:1/-1;display:grid;grid-template-columns:.72fr 1.08fr 1fr .72fr 1.4fr;background:var(--ink);color:#fff;border-radius:12px;padding:5px 2px 4px;text-align:center;box-shadow:0 4px 0 #0005}#sp div+div{border-left:1px solid #ffffff2e}#sp div{white-space:nowrap}#sp b{font:400 21px/1.1 var(--disp)}#sp i{margin-left:2px}#sp span{display:block}#sp span,#sp i{font:700 11px/1.15 inherit;font-size:clamp(9.5px,2.72vw,11px);letter-spacing:-.01em;line-height:1.15;font-weight:700;font-style:normal}#sp i{opacity:.75}@media(max-height:480px){#sp{display:none}}#wg,#gg{display:block;width:100%;height:64px;margin-bottom:2px}.st[data-c]{color:var(--ink)}.st[data-c] b{color:var(--ink)}.st[data-c=good]{background:#3fdc86}.st[data-c=ok]{background:var(--hot)}.st[data-c=poor]{background:#ff6b7d}
+#sp{grid-column:1/-1;display:grid;grid-template-columns:.72fr 1.08fr 1fr .72fr 1.4fr;background:var(--ink);color:#fff;border-radius:12px;padding:5px 2px 4px;text-align:center;box-shadow:0 4px 0 #0005}#sp div+div{border-left:1px solid #ffffff2e}#sp div{white-space:nowrap}#sp b{font:400 16px/1.2 var(--disp)}#sp i{margin-left:2px}#sp span{display:block}#sp span,#sp i{font:700 11px/1.15 inherit;font-size:clamp(9.5px,2.72vw,11px);letter-spacing:-.01em;line-height:1.15;font-weight:700;font-style:normal}#sp i{opacity:.75}@media(max-height:480px){#sp{display:none}}#wg,#gg{display:block;width:100%;height:64px;margin-bottom:2px}.st[data-c]{color:var(--ink)}.st[data-c] b{color:var(--ink)}.st[data-c=good]{background:#3fdc86}.st[data-c=ok]{background:var(--hot)}.st[data-c=poor]{background:#ff6b7d}
 .mt.on{background:var(--hot)}
 .tr{position:relative;height:16px;margin-top:5px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(90deg,#fff 49%,var(--ink) 49% 51%,#fff 51%)}
 .mt:nth-child(2) .tr,.mt:last-child .tr{background:linear-gradient(90deg,#fff,#ff9dbe)}
@@ -50,7 +50,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 <button id="mnb" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1440" stroke-width="3.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 <div id="tut" aria-live="polite" hidden></div>
 <div id="say" aria-live="polite"></div>
-<div id="panel"><ul id="why" aria-live="polite" hidden></ul><div id="tr"><p id="tip"></p><button id="rpb" hidden>Replay</button></div><div id="stat" hidden><div class="st" id="wc"><svg id="wg" role="img" aria-label="Where the ball passed the wall"></svg><b>–</b><span>wall gap</span></div><div class="st" id="gc"><canvas id="gg" role="img" aria-label="Where the ball reached the goal"></canvas><b>–</b><span>from target</span></div><div class="st" id="kc"><svg id="kg" role="img" aria-label="The keeper reaching for the ball"></svg><b>–</b><span>keeper</span></div><div id="sp"><div><span>Speed</span><b>–</b><i>mph</i></div><div><span>Launch angle</span><b>–</b><i>%</i></div><div><span>Curve</span><b>–</b><i>%</i></div><div><span>Power</span><b>–</b><i>%</i></div><div><span>Time to goal line</span><b>–</b><i>s</i></div></div></div></div>
+<div id="panel"><div id="tr"><p id="tip"></p><button id="rpb" hidden>Replay</button></div><div id="stat" hidden><div class="st" id="wc"><svg id="wg" role="img" aria-label="Where the ball passed the wall"></svg><b>–</b><span>wall gap</span></div><div class="st" id="gc"><canvas id="gg" role="img" aria-label="Where the ball reached the goal"></canvas><b>–</b><span>from target</span></div><div class="st" id="kc"><svg id="kg" role="img" aria-label="The keeper reaching for the ball"></svg><b>–</b><span>keeper</span></div><div id="sp"><div><span>Speed</span><b>–</b><i>mph</i></div><div><span>Launch angle</span><b>–</b><i>%</i></div><div><span>Curve</span><b>–</b><i>%</i></div><div><span>Power</span><b>–</b><i>%</i></div><div><span>Time to goal line</span><b>–</b><i>s</i></div></div></div></div>
 
 <style>
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(24px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow:auto}
@@ -87,7 +87,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 .drama #hud,.drama #panel{opacity:0;visibility:hidden}.drama #say small{visibility:hidden}#hud,#panel{transition:opacity .2s}
 @media(max-width:400px){#tr{gap:8px}#tr #tip{font-size:14.5px}#rpb{padding:0 10px;font-size:17px}}
 .rp #hud,.rp #say,.rp #panel,.rp .ov,.rp #aw{display:none!important}
-#why{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#why li{background:#fff;border:3px solid var(--ink);border-radius:11px;padding:3px 9px 4px;font-weight:800;font-size:14.5px;line-height:1.25;box-shadow:0 3px 0 var(--ink)}#why li.hit{background:var(--hot)}
+#say .why{font:400 clamp(21px,6.6vw,30px)/1.12 var(--disp);-webkit-text-stroke-width:6px;margin-top:5px}#say .why+.why{margin-top:1px}#say .hit{color:var(--hot)}.desk #say .why{font-size:24px}
 #aw{position:fixed;z-index:8;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:420px;margin:auto;display:flex;align-items:center;gap:11px;padding:4px 14px 4px 7px;background:var(--ink);color:#fff;border:3px solid var(--hot);border-radius:16px;box-shadow:0 5px 0 #0006;visibility:hidden;transform:translateY(calc(-100% - 40px));transition:transform .3s ease-in,visibility 0s .3s}#aw.on{visibility:visible;transform:none;transition:transform .42s cubic-bezier(.2,1.5,.5,1)}#aw svg{width:48px;flex:none;display:block}#aw small{display:block;font-weight:800;font-size:13px;line-height:1.2;color:var(--hot)}#aw b{display:block;font:400 23px/1.1 var(--disp)}
 #acb{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:#fff;padding:8px;box-shadow:0 4px 0 var(--ink)}#acb svg{display:block;width:100%;height:100%}.hop #acb{display:none}
 #ac>div{max-height:100%;display:flex;flex-direction:column}#ac>div>*{flex:none}#ac #acl{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}#acl{list-style:none;margin:0;padding:0;border-top:2px solid #1d144022}#acl li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px solid #1d144022;font-size:14px;line-height:1.3;font-weight:500}#acl li>svg{width:52px;flex:none}#acl li>span{flex:1}#acl b{display:block;font:400 19px/1.15 var(--disp)}#acl .no b{color:#4c4869}#acl i{display:flex;gap:12px;margin-top:5px;font-style:normal;font-weight:800;font-size:13px}#acl i span{display:flex;align-items:center;gap:4px}#acl i svg{width:20px;display:block}#acl i .off{color:#4c4869;font-weight:500}
@@ -616,20 +616,16 @@ const STAGES=[
  {name:'Training Ground',scene:11,gust:{arrow:'#ffd21f',side:'#2c5f8a',unit:'#ffe066'},arc:'#fff6c9',sweep:1.95,wind:1,jump:.36,react:.262,speed:3.95,fool:.022,ground:['#5cbb62','#50ae58'],line:'#fff',kicks:[[22,16,4],[25,38,5],[28,4,5],[21,58,3],[27,26,5]]}];
 /* What the training kicks say at each tap: direction, launch angle, curve, power, while the wind blows, and after a goal */
 const LESSON=[
- ['The arc shows where the ball will go if there is no wind. Tap when it points at the goal.','Next, the height. Tap when the arc drops in under the bar.','Now the curve. This one needs none, so tap when the arc is straight.','Last, the power. The bar by the ball shows how hard you will hit it. Tap to shoot.','','That is all it takes: four taps'],
- ['The wall is in the way. Aim outside it, past the end player.','Set the height.','Now bend it back round the wall and into the goal.','Soft kicks bend more. Hard kicks fly straighter.','','Round the wall and in'],
- ['Now there is a keeper. Aim for the side he is not covering.','Go high or low, away from his hands.','A little curve can carry it further away from him.','Hit it harder and he has less time to get there.','','Too far for him to reach'],
+ ['The arc shows where the ball will go. Aim outside the wall, past the end player.','Next, the height. Tap when the arc drops in under the bar.','Now the curve. Bend it back round the wall and into the goal, away from the keeper.','Last, the power. The bar by the ball shows how hard you will hit it. Hard gives the keeper less time, soft bends more.','','That is all it takes: four taps'],
  ['Now there is wind. The arc you see before the shot ignores it, so aim off to allow for the push.','The arrow shows which way the wind blows. Set the height as before.','Curving into the wind helps to hold the ball straight.','Remember, the arc ignores the wind. Slow kicks get blown further than fast ones.','The wind will carry the ball the way the arrow points.','You are ready for the real thing']];
 /* ---- The path ----
-   Four training kicks and then one hundred and thirty-three more, taken one at a time. Each is always exactly the same, so it can be learned. [id, place, distance, angle in radians, middle of
+   Two training kicks and then one hundred and forty-seven more, taken one at a time. The numbers players see start at 1 after the training (kickName). Each is always exactly the same, so it can be learned. [id, place, distance, angle in radians, middle of
    the wall, side the wall guards, keeper's spot, wind across, wind towards the goal, players in the wall, meter sweep, keeper's reaction, keeper's speed,
    wall's jump, which of the wall are children (one bit each)]. The id never changes, so shot data keeps working when kicks are added in between.
    gen.py drew them and simulated players chose them: a regular player scores most of the first ones and about 2 in 10 of the last, rising in waves. */
 const LEVELS=[
- /* training: each teaches one thing. A keeper at 60 metres means nobody in goal */
- [133,11,17.2,0,0,0,60,0,0,0,4.6,.3,3,0,0],
- [134,11,18,0,-.35,-1,60,0,0,3,4.3,.3,3,0,0],
- [135,11,18,0,-1.6,-1,1.2,0,0,2,4,.34,2.5,0,0],
+ /* training: the four taps with a wall and a keeper, then the wind. A keeper at 60 metres would mean nobody in goal. Ids 133 and 134 were two easier ones, now part of 135: do not use them again */
+ [135,11,18,0,-1.6,-1,1.2,0,0,2,4.6,.34,2.5,0,0],
  [136,11,18,0,-1.6,-1,1.1,1.2,0,2,4,.34,2.5,0,0],
  [50,7,17.5138,0,-1.7921,-1,1.9698,0,0,2,2.94,0.318,2.73,0,3],
  [51,7,18.0271,-0.268,1.4832,1,-2.0775,0.0846,0.0905,3,3.01,0.32,2.62,0,2],
@@ -780,7 +776,8 @@ const LEVELS=[
  [131,5,27.8616,-0.8776,0.3644,1,2.2,-1.3399,-1.3564,6,2.91,0.259,3.54,0.48,0],
  [132,5,35.2049,-0.2749,-0.3669,-1,1.8078,1.4,0.1234,6,1.82,0.245,4.11,0.5,0]].map(([id,p,D,phi,wx,side,kx,wind,wz,n,sweep,react,speed,jump,kids])=>({id,p,n,kids,q:{D,phi,wx,side,kx,wind,wz},st:{...STAGES[p],sweep,react,speed,jump,open:kx>50}}));
 const BOSS={};Object.entries({"6":"The Narrow Angle","13":"The Sea Breeze","20":"The Tightrope","27":"The Long Climb","34":"The Great Wall","42":"The Thunderbolt","49":"The Eye of the Storm","143":"The Cup Final","150":"Coach Is Watching","56":"The Family Wall","63":"Last Goal Wins","70":"Over the Edge","77":"Clear for Take-off","82":"The Long Walk","87":"The Letterbox","92":"The Cat","97":"The Barricade","102":"The Far Corner","107":"The Summit","112":"The Ledge","117":"The Locked Door","122":"The Cannon","127":"Full Steam","132":"The Impossible Kick"}).forEach(([id,t])=>BOSS[LEVELS.findIndex(l=>l.id===+id)]=t);
-const EXPERT=96,THEME=['Long shots','Tight angles','The super keeper','Six in the wall','Wide and long','Very long range','Tight corners','No way through','Under the lights','Into the wind','Everything at once'];/* the second visits start after this many kicks, five at each place */
+const TRAIN=LESSON.length,TOTAL=LEVELS.length-TRAIN,/* a kick by the name players see, from its place in LEVELS */kickNo=i=>i<TRAIN?i+1:i-TRAIN+1,kickName=(i,of)=>(i<TRAIN?'training kick ':'kick ')+kickNo(i)+(of?' of '+(i<TRAIN?TRAIN:TOTAL):''),Cap=t=>t[0].toUpperCase()+t.slice(1);
+const EXPERT=94,THEME=['Long shots','Tight angles','The super keeper','Six in the wall','Wide and long','Very long range','Tight corners','No way through','Under the lights','Into the wind','Everything at once'];/* the second visits start after this many kicks, five at each place */
 const CHILD=1000,kickAt=i=>{const L=LEVELS[i];return{...L.q,n:L.n,st:L.st,look:Array.from({length:L.n},(_,q)=>q*7+L.id+(L.kids>>q&1?CHILD:0))}};
 const GAP=.58,KICKS=5/* only for shot data from before the path, when each stage had five */,WALLZ=9.15,HW=3.66,GH=2.44;
 /* Direction meter (-1..1) to metres from the middle of the goal, up to 8.5 m, so you can start the ball far
@@ -789,7 +786,7 @@ const GAP=.58,KICKS=5/* only for shot data from before the path, when each stage
 const aimX=(d,k)=>d*8.5*Math.max(1,Math.pow(k.D/22,.75));
 
 /* ---- Save data ---- */
-let save={at:0,tries:0,sound:false};/* at: the furthest kick reached. tries: goes taken at it */try{save=Object.assign(save,JSON.parse(localStorage.fantasista||'{}'))}catch(e){}if(!(save.v>=2)){/* the path grew from 50 kicks to 78: keep the same place on it */const a=save.at|0;save.at=a>=50?82:a>0?LEVELS.findIndex(l=>l.id===a):0;save.v=3}else if(save.v===2){/* four training kicks were added at the start */save.at=save.at>0?save.at+LESSON.length:0;save.v=3}if(save.v===3){/* seven kicks in the Giant Stadium were added after the first 82 */if(save.at>82)save.at+=7;save.v=4}if(save.v===4){/* and seven at the Training Ground after the first 60 */if(save.at>60)save.at+=7;save.v=5}save.at=Math.max(0,Math.min(LEVELS.length,save.at|0));if(!save.ach)save.ach=save.at>0?{first:1}:{};/* achievements came later: anyone past the first kick has scored */
+let save={at:0,tries:0,sound:false};/* at: the furthest kick reached. tries: goes taken at it */try{save=Object.assign(save,JSON.parse(localStorage.fantasista||'{}'))}catch(e){}if(!(save.v>=2)){/* the path grew from 50 kicks to 78: keep the same place on it */const a=save.at|0;save.at=a>=50?82:a>0?LEVELS.findIndex(l=>l.id===a)+2:0;save.v=3}else if(save.v===2){/* four training kicks were added at the start */save.at=save.at>0?save.at+4:0;save.v=3}if(save.v===3){/* seven kicks in the Giant Stadium were added after the first 82 */if(save.at>82)save.at+=7;save.v=4}if(save.v===4){/* and seven at the Training Ground after the first 60 */if(save.at>60)save.at+=7;save.v=5}if(save.v===5){/* the first three of the four training kicks became one, and training stopped counting towards First time */if(!save.ach)save.ach=save.at>0?{first:1}:{};if(save.at<=4){save.run=0;delete save.ach.streak}if(save.at>2)save.at-=2;else save.at=save.tries=0;save.v=6}save.at=Math.max(0,Math.min(LEVELS.length,save.at|0));if(!save.ach)save.ach=save.at>0?{first:1}:{};/* achievements came later: anyone past the first kick has scored */
 const buzz=p=>{if(save.buzz!==false)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};/* the phone's vibration, unless it is turned off */
 const store=()=>{try{localStorage.fantasista=JSON.stringify(save)}catch(e){}};
 
@@ -1199,13 +1196,13 @@ let uiDue=false;
 const go=p=>{phase=p;pt=0;uiDue=p==='after'&&drama.on&&!calm;if(!uiDue)showPhase()},/* the buttons and labels are out of sight in slow motion, so they are left until it ends */
  showPhase=()=>{uiDue=false;document.documentElement.dataset.p=phase;ui()};
 function newKick(){if(S.side)S.kick=S.side.ks[S.side.i].lv;K=S.side?S.side.ks[S.side.i]:S.path?kickAt(S.kick):setup(S.stage,S.kick);K.lie=lies(K);S.won=false;R=null;vel=null;trail=[];netHit=null;ball={x:0,y:.11,z:0,r:0};val=[.5,.03,.5,.5]/* direction starts far left */;$('say').textContent='';if(S.path&&BOSS[S.kick]&&!S.tries&&!S.demo){shout(BOSS[S.kick],'Boss kick');$('say').classList.add('boss')}go('dir');whistle();if(K.lie)toldLie(null)/* he left before he was told */}
-function shout(t,sub){const e=$('say');e.classList.remove('boss');e.textContent=t;if(sub){const m=document.createElement('small');m.textContent=sub;e.append(m)}if(e.animate&&!calm){e.classList.remove('pop');e.animate([{transform:'scale(.4)'},{}],{duration:300,easing:'cubic-bezier(.2,1.8,.5,1)'})}}
+function shout(t,sub){const e=$('say');e.classList.remove('boss');e.textContent=t;/* sub: a line of small words, or for a goal the list from factors, one big line each */for(const[w,hit]of Array.isArray(sub)?sub:sub?[[sub]]:[]){const m=document.createElement('small');m.textContent=w;if(sub!==w)m.className=hit?'why hit':'why';e.append(m)}if(e.animate&&!calm){e.classList.remove('pop');e.animate([{transform:'scale(.4)'},{}],{duration:300,easing:'cubic-bezier(.2,1.8,.5,1)'})}}
 /* Take one kick of the path */
 function startKick(i){S={stage:LEVELS[i].p,kick:i,tries:i===save.at?save.tries:0,path:true};$('home').hidden=$('end').hidden=true;newKick()}
 /* A free kick from outside the path, for shot data from older versions */
 function startStage(i){S={stage:i,kick:0,tries:0};$('home').hidden=$('end').hidden=true;newKick()}
 function home(){$('say').textContent='';$('end').hidden=true;$('home').hidden=false;$('home').className='';const i=Math.min(save.at,LEVELS.length-1);S={stage:LEVELS[i].p,kick:i,tries:save.tries,path:true};K=kickAt(i);ball={x:0,y:.11,z:0,r:0};R=null;trail=[];netHit=null;menuDraw=8;
- go('home');drawMap(save.at);$('play').textContent=save.at>=LEVELS.length?'Play the last kick again':BOSS[i]?'Take the boss kick':'Take kick '+(i+1);scrollMap(i)}
+ go('home');drawMap(save.at);$('play').textContent=save.at>=LEVELS.length?'Play the last kick again':BOSS[i]?'Take the boss kick':'Take '+kickName(i);scrollMap(i)}
 function tap(){audio();if(phase==='hop')return hopDone();if(live){if(!$('rpa').hidden)return camList(false);rp.on=!rp.on;return rpui()}
  if(phase==='after'&&drama.on&&drama.hold>0){drama.hold=0;R.skip=true;return}
  if(['dir','height','swerve','power'].includes(phase))val=val.map(v=>+v.toFixed(4));/* rounded so a shot code can repeat it exactly */
@@ -1225,21 +1222,16 @@ function land(){const k=R.kind,p=path(aim(),K,R.s),q=path(aim(),K,R.s-.02),dt=.0
  if(!calm)shake=k==='miss'||(R.dfl&&k!=='goal')?0:.25;/* a touch off the wall has already been felt, when it happened */const front=!S.side&&!S.demo&&S.path&&S.kick===save.at;if(S.side){S.won=k==='goal';S.side.res[S.side.i]=S.won}else if(!S.demo&&S.path){S.tries++;S.won=k==='goal';if(front){if(S.won){save.at++;save.tries=0}else save.tries=S.tries;store()}}runOn(front);
  if(k==='goal'&&!S.demo&&!R.dfl&&K.n&&(save.under|0)<2){const u=path(aim(),K,wallS(aim(),K));if(wallWhere(u,K)==='under it'){save.under=(save.under|0)+1;store()}}/* two of these and he starts lying down */
  buzz(k==='goal'?[30,40,60]:30)
- R.said=[t,sub];shout(t,k==='goal'?'':sub);if(k==='goal'&&!S.demo)award(R);go('after')}
+ R.said=[t,sub];shout(t,k==='goal'?R.why:sub);if(k==='goal'&&!S.demo)award(R);go('after')}
 /* What a goal went in off, in the order the ball struck them: 'wall', 'lying', 'keeper', 'post', 'bar' */
 function touched(o){if(o.dfl){const z=o.dfl.sim,l=[[-1,o.lie?'lying':'wall']];if(z.tB>=0&&z.tB<z.tG)l.push([z.tB,'keeper']);if(z.wood&&z.wood.t<z.tG)l.push([z.wood.t,z.wood.c[0]]);return l.sort((a,b)=>a[0]-b[0]).map(q=>q[1])}
  const m=o.sim;if(!m)return[];if(m.own)return['keeper'];const l=[[0,m.hit]];if(alsoHit(o))l.push([m.also.t,m.also.w]);if(!o.via&&m.tB>=0&&m.tB<m.tG)l.push([m.tB,'keeper'])/* off the frame, then in off him */;return(o.via?['keeper']:[]).concat(l.sort((a,b)=>a[0]-b[0]).map(q=>q[1]))}
 /* How far the ball was from the nearest player as it passed the wall, in whole cm as the card shows it */
 const wallCm=()=>{const p=path(aim(),K,wallS(aim(),K));return Math.round(Math.max(0,wallDist(p.x,p.y,K))*100)};
-/* The things worth knowing about a goal, listed under the picture: [words, was it a touch]. What it went in off, then the keeper, the frame, the wall and the wind. */
-const TELL=25,GALE=20,mph=()=>Math.round(Math.hypot(K.wind,K.wz)*10);
-function factors(o){const l=[],hit=touched(o),cm=v=>Math.max(1,Math.round(Math.abs(v)*100)),NM={wall:'wall',lying:'player lying down',keeper:'keeper',post:'post',bar:'crossbar'};if(lesson())l.push([lesson()[5]]);
- hit.forEach((w,i)=>l.push([(i===hit.length-1?'In off the ':'Off the ')+NM[w],true]));
- if(o.sim&&o.sim.down&&o.sim.over>0)l.push([cm(o.sim.over)+' cm over the line']);
- if(!hit.length&&o.top)l.push(['Top corner']);if(K.st.open)l.push(['Into the empty net']);else if(!hit.includes('keeper')){if(o.dfl)l.push([o.dfl.dived?'Keeper went the wrong way':'Past the keeper']);else l.push([keeperCm(o)+' cm '+(o.beat>0?'past the keeper':"inside the keeper's reach")])}
- if(!hit.length){if(cm(o.fg.post)<=TELL)l.push([cm(o.fg.post)+' cm inside the post']);if(cm(o.fg.bar)<=TELL)l.push([cm(o.fg.bar)+' cm under the bar'])}
- if(K.n&&!o.dfl){const w=wallWhere(path(aim(),K,wallS(aim(),K)),K),g=wallCm();if(w==='between heads')l.push(['Between two heads in the wall']);else if(w==='under it')l.push(['Under the wall']);else if(g<=TELL)l.push([Math.max(1,g)+' cm '+(w==='over it'?'over':'round')+' the wall'])}
- if(mph()>=GALE)l.push([mph()+' mph wind']);return l}
+/* What goes under the headline of a goal: [words, in yellow]. Only for goals that earn the slow motion, and the same words as its pop-up: what the ball
+   touched, and how far it was from whatever it only just missed. Any other goal is just a goal. In training, that kick's lesson comes first. */
+const GALE=20,mph=()=>Math.round(Math.hypot(K.wind,K.wz)*10);
+function factors(o){return[...(lesson()?[[lesson()[5]]]:[]),...(closeCall(o)?margins().map(m=>[m.big+' '+m.sub,true]):[])]}
 
 /* ---- Achievements ----
    save.ach holds what has been earned: 1, or the best medal where there are three (3 bronze, 4 silver, 5 gold, as in MEDALS), or for First time the longest run.
@@ -1247,7 +1239,7 @@ function factors(o){const l=[],hit=touched(o),cm=v=>Math.max(1,Math.round(Math.a
    Kicks on the path and in the challenges count. Shared shots and replays do not. */
 const CLOSE=20/* cm */,CORNERS=[5,20,50],WHISK=[25,10,5]/* cm */,INCH=[30,15,5]/* cm */,by=(l,u)=>`${l[0]}${u} for bronze, ${l[1]}${u} for silver, ${l[2]}${u} for gold`,ACH=[
  ['first','First goal','Score a goal'],
- ['streak','First time','Score on your first try, then keep the run going. New kicks on the path and challenge kicks count, and a miss ends the run'],
+ ['streak','First time','Score on your first try, then keep the run going. New kicks on the path after the training and challenge kicks count, and a miss ends the run'],
  ['corner','Top corner','Goals in the top corner: '+by(CORNERS,''),1],
  ['post','In off the post','Score off the post'],['bar','In off the crossbar','Score off the crossbar'],['keeper','In off the keeper','Score after the keeper gets a touch'],
  ['pin','Pinball','Score after hitting two things for bronze, three for silver (Super pinball) or four for gold (Mega pinball)',1],
@@ -1259,7 +1251,7 @@ const CLOSE=20/* cm */,CORNERS=[5,20,50],WHISK=[25,10,5]/* cm */,INCH=[30,15,5]/
 const nearer=(cm,l)=>cm<=l[2]?5:cm<=l[1]?4:cm<=l[0]?3:0;
 const pct=v=>Math.round(Math.abs(v)*100);/* as the bottom row shows it */
 /* First-try goals in a row: save.run now, save.ach.streak the best. A kick replayed after it has been scored neither adds to the run nor ends it. */
-function runOn(front){if(!front&&!S.side)return;save.run=S.won&&(S.side||S.tries===1)?(save.run|0)+1:0;R.run=save.run;store()}
+function runOn(front){if(!S.side&&(!front||S.kick<TRAIN))return;save.run=S.won&&(S.side||S.tries===1)?(save.run|0)+1:0;R.run=save.run;store()}
 const inRow=n=>n<2?'First time':n===2?'Back to back':(['Three','Four','Five','Six','Seven','Eight','Nine','Ten'][n-3]||n)+' in a row';
 const achName=(id,n)=>id==='streak'?inRow(n):id==='pin'?['Pinball','Super pinball','Mega pinball'][n-3]:ACH.find(q=>q[0]===id)[1];
 /* A clean goal: how many of the wall, the keeper, the post and the bar it went close to */
@@ -1305,7 +1297,7 @@ let lieThen=null;function toldLie(f){if(save.told||S.demo||(save.under|0)<2)retu
 /* A miss: the very same kick again. A goal: hop to the next stone, then straight into that kick. */
 function next(){if(toldLie(next))return;if(S.side){if(S.side.i>=4)return sideEnd();S.side.i++;return newKick()}if(S.demo||!S.path)return home();if(!S.won)return newKick();
  if(S.kick<LEVELS.length-1)return hopTo(S.kick);
- $('say').textContent='';$('et').textContent='Champion!';$('ep').textContent='You have scored all '+LEVELS.length+' kicks.';$('e1').textContent='Back to the path';$('e1').onclick=home;$('end').hidden=false;confetti();go('end')}
+ $('say').textContent='';$('et').textContent='Champion!';$('ep').textContent='You have scored all '+TOTAL+' kicks.';$('e1').textContent='Back to the path';$('e1').onclick=home;$('end').hidden=false;confetti();go('end')}
 
 /* ---- The map ----
    Seen from above, climbing from the gym at the bottom to the storm at the top. y is measured up from the bottom edge. */
@@ -1347,7 +1339,7 @@ function layMap(){const w=$('map').clientWidth;if(!w||M&&M.w===w)return;const P=
  h+=`<svg class="pt" width="${w}" height="${H}"><path d="M${P[0].x} ${T(P[0])}${seg.join('')}" stroke="#1d1440" stroke-width="20"/><path d="M${P[0].x} ${T(P[0])}${seg.join('')}" stroke="#fffaf0" stroke-width="13"/>${Z.map(z=>z.sd?`<path d="M${P[z.sd.j].x.toFixed(1)} ${T(P[z.sd.j])}L${z.sd.x.toFixed(1)} ${T(z.sd)}" stroke="#1d1440" stroke-width="15"/><path d="M${P[z.sd.j].x.toFixed(1)} ${T(P[z.sd.j])}L${z.sd.x.toFixed(1)} ${T(z.sd)}" stroke="#fffaf0" stroke-width="8"/>`:'').join('')}<path id="pd" stroke="#ffd21f" stroke-width="13"/><path id="ph" stroke="#ffd21f" stroke-width="13"/></svg>`;
  Z.forEach((z,i)=>{const q=P[z.from],lf=q.x>w/2;h+=`<div class="zl" style="bottom:${q.y-24}px;${lf?'right':'left'}:${(lf?w-q.x:q.x)+36}px"><b>${LAND[z.p][1]}</b>${z.from<EXPERT?'':`<span>Expert: ${THEME[(z.from-EXPERT)/5].toLowerCase()}</span>`}</div>`});
  Z.forEach(z=>{const q=z.sd;if(q)h+=`<button class="sd" data-z="${q.z}" data-j="${q.j}" style="left:${q.x.toFixed(1)}px;bottom:${q.y}px"></button><div class="sdl" data-z="${q.z}" style="left:${q.x.toFixed(1)}px;bottom:${q.y-50}px"></div>`});
- P.forEach((q,i)=>{h+=`<button class="sn${q.b?' bs':''}" data-i="${i}" style="left:${q.x.toFixed(1)}px;bottom:${q.y}px"><b>${i+1}</b>${q.b?`<svg class="cr" viewBox="0 0 40 26"><path d="M3 23L1 5L12 13L20 2L28 13L39 5L37 23Z" fill="#ffd21f" stroke="#1d1440" stroke-width="3" stroke-linejoin="round"/></svg>`:''}<svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#1d1440" stroke-width="2.5"/><path d="M6 10.5l3 3 5-6" fill="none" stroke="#14733c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${q.b?`<div class="bn" style="bottom:${q.y-68}px">${BOSS[i]}</div>`:''}`});
+ P.forEach((q,i)=>{h+=`<button class="sn${q.b?' bs':''}" data-i="${i}" style="left:${q.x.toFixed(1)}px;bottom:${q.y}px"><b>${i<TRAIN?'T':''}${kickNo(i)}</b>${q.b?`<svg class="cr" viewBox="0 0 40 26"><path d="M3 23L1 5L12 13L20 2L28 13L39 5L37 23Z" fill="#ffd21f" stroke="#1d1440" stroke-width="3" stroke-linejoin="round"/></svg>`:''}<svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#1d1440" stroke-width="2.5"/><path d="M6 10.5l3 3 5-6" fill="none" stroke="#14733c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${q.b?`<div class="bn" style="bottom:${q.y-68}px">${BOSS[i]}</div>`:''}`});
  h+=`<div id="hero"><canvas width="264" height="396"></canvas></div><div id="ttl"><h1 aria-label="Fantasista">${LOGO}</h1><p>Four taps. One free kick. Bend it round the wall.</p></div>`;
  $('land').style.height=H+'px';$('land').innerHTML=h;M={w,P,Z,H,seg,T}}
 /* at: how many stones are done, which is also the one he stands on */
@@ -1372,7 +1364,7 @@ function sideCard(z,res){const b=bestOf(z),n=res?res.filter(Boolean).length:0,pa
 /* All five taken: keep the best and show the medal */
 function sideEnd(){const q=S.side,n=q.res.filter(Boolean).length,id=LEVELS[q.z].id;if(n>=3&&n>bestOf(q.z)&&save.at>q.z){save.medals={...save.medals,[id]:n};store()}if(n>=3){roar(1);confetti()}$('say').textContent='';sideCard(q.z,q.res)}
 function sideHome(z){home();const e=document.querySelector(`.sd[data-z="${z}"]`);if(e)scrollMap(+e.dataset.j)}
-function drawMap(at){layMap();if(!M)return;const{P,T,seg}=M,n=LEVELS.length,cur=Math.min(at,n-1);document.querySelectorAll('.sn').forEach((e,i)=>{const st=i<at?'dn':i===at?'cu':'lk';e.disabled=st==='lk'&&!save.debug;if(e.dataset.s!==st){e.dataset.s=st;e.setAttribute('aria-label',`Kick ${i+1}${BOSS[i]?', boss kick, '+BOSS[i]:''}, ${st==='dn'?'scored':st==='cu'?'up next':'locked'}`)}});
+function drawMap(at){layMap();if(!M)return;const{P,T,seg}=M,n=LEVELS.length,cur=Math.min(at,n-1);document.querySelectorAll('.sn').forEach((e,i)=>{const st=i<at?'dn':i===at?'cu':'lk';e.disabled=st==='lk'&&!save.debug;if(e.dataset.s!==st){e.dataset.s=st;e.setAttribute('aria-label',`${Cap(kickName(i))}${BOSS[i]?', boss kick, '+BOSS[i]:''}, ${st==='dn'?'scored':st==='cu'?'up next':'locked'}`)}});
  drawSides(at);
  $('pd').setAttribute('d',cur?`M${P[0].x} ${T(P[0])}`+seg.slice(0,cur).join(''):'');$('ph').setAttribute('d','');heroAt(P[cur].x,P[cur].y,0);}
 const heroAt=(x,y,up)=>{$('hero').style.transform=`translate(${x.toFixed(1)}px,${(-y-up).toFixed(1)}px)`},scrollY=i=>M.H-M.P[i].y-$('map').clientHeight*.47,scrollMap=i=>{if(M)$('map').scrollTop=scrollY(i)};
@@ -1392,9 +1384,9 @@ function hopDone(){if(!hop)return;const i=hop.i+1;hop=null;heroPose(0);startKick
 /* The training words for this kick, if it is one of the training kicks */
 const lesson=()=>S.path&&!S.demo&&!live&&LEVELS[S.kick].p===11?LESSON[S.kick]:null;
 function ui(){{const q=lesson(),t=q?q[['dir','height','swerve','power','wind'].indexOf(phase)]||'':'';if($('tut').textContent!==t)$('tut').textContent=t;$('tut').hidden=!t}const play=!['home','end','hop'].includes(phase);$('hud').hidden=!play;$('panel').hidden=!play;$('hud').style.display=play?'':'none';if(!play)return;
- $('pts').textContent=S.side?'Kick '+(S.side.i+1)+' of 5':S.demo||!S.path?'Shared shot':BOSS[S.kick]?'Boss kick':'Kick '+(S.kick+1);{const t=S.side?pips(S.side):S.demo||!S.path?'':'Try '+(S.tries+(phase==='after'?0:1));if($('try').dataset.t!==t){$('try').dataset.t=t;$('try').innerHTML=t}}$('rpb').hidden=phase!=='after';{const l=phase==='after'&&!live&&R&&R.why||[],e=$('why');e.hidden=!l.length;e.replaceChildren(...l.map(([t,hit])=>{const q=document.createElement('li');q.textContent=t;if(hit)q.className='hit';return q}))}
+ $('pts').textContent=S.side?'Kick '+(S.side.i+1)+' of 5':S.demo||!S.path?'Shared shot':BOSS[S.kick]?'Boss kick':S.kick<TRAIN?'Training '+kickNo(S.kick)+' of '+TRAIN:'Kick '+kickNo(S.kick);{const t=S.side?pips(S.side):S.demo||!S.path?'':'Try '+(S.tries+(phase==='after'?0:1));if($('try').dataset.t!==t){$('try').dataset.t=t;$('try').innerHTML=t}}$('rpb').hidden=phase!=='after';
  const w=Math.hypot(K.wind,K.wz),wi=$('wind').firstElementChild;$('wt').innerHTML=w?Math.round(w*10)+' mph<br>'+(Math.abs(K.wz)<Math.abs(K.wind)*.5?'across':K.wz>0?'behind you':'against you'):'No wind';wi.style.display=w?'':'none';wi.style.transform=`rotate(${Math.atan2(-K.wz,K.wind)*180/Math.PI}deg)`;
- $('tip').textContent=live?'':{dir:'Set direction',height:'Set launch angle',swerve:'Set curve',power:'Set power',after:S.side?(S.side.i<4?'Tap for kick '+(S.side.i+2)+' of 5':'Tap to see how you did'):S.demo||!S.path?'Tap to finish':S.won?(S.kick<LEVELS.length-1?'Tap for kick '+(S.kick+2):'Tap to finish'):'Tap to try again'}[phase]||'';
+ $('tip').textContent=live?'':{dir:'Set direction',height:'Set launch angle',swerve:'Set curve',power:'Set power',after:S.side?(S.side.i<4?'Tap for kick '+(S.side.i+2)+' of 5':'Tap to see how you did'):S.demo||!S.path?'Tap to finish':S.won?(S.kick<LEVELS.length-1?'Tap for '+kickName(S.kick+1):'Tap to finish'):'Tap to try again'}[phase]||'';
  }
 
 /* ---- Heartbeat moments ----
@@ -1537,10 +1529,10 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=161,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=163,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz,...(k.lie?[1]:[])].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
- const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:`kick ${l.kick+1} of ${l.path?LEVELS.length:5}`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
+ const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:l.path?kickName(l.kick,true):`kick ${l.kick+1} of 5`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
   `Heartbeat: ${o.fired?'yes ('+near.join(', ')+')':'no'}. Second slow-mo: ${o.cam2?'yes':'no'}${o.skip?', skipped with a tap':''}.${pop?' Pop-up: '+pop+'.':''}`,
   'Cards: '+st.map(q=>q[0]+' '+q[1]).join(' / '),'Numbers: '+['speed','curve','to goal','keeper','peak','wind'].map((q,i)=>q+' '+n[i]).join(', '),
   `Screen ${innerWidth}x${innerHeight}, ${secs>0?Math.round(l.f.length/secs):0} frames a second${calm?', reduced motion':''}`].join('\n')}
@@ -1552,7 +1544,7 @@ function readShot(t){const m=/#(\d+)\|(?:(\d)\.(\d)|L(\d+))\|([^|#]+)\|([^|#]+)\
 /* Sets that free kick up again and takes it, with the arc shown for a moment first. It never changes how far along the path you are. */
 function loadShot(t){const o=typeof t==='string'?readShot(t):t;if(o.err)return o.err;const{q}=o,L=o.path?LEVELS[o.kick]:null,st=L?L.st:STAGES[o.stage],n=L?L.n:st.kicks[o.kick][2];if(live)closeReplay();startStage(o.stage);S.kick=o.kick;S.path=o.path;S.demo=true;$('say').textContent='';
  K={D:q[0],phi:q[1],n,st,look:L?kickAt(o.kick).look:Array.from({length:n},(_,j)=>j*7+o.kick),wx:q[2],side:q[3],kx:q[4],wind:q[5],wz:q[6],lie:!!q[7]};val=[...o.val];K.T=flight(aim(),K);go('wind');return'version '+o.v}
-function checkPaste(){const t=$('pst').value,o=t.trim()?readShot(t):null;$('psg').disabled=!o||!!o.err;$('psm').textContent=!o?'Paste the text you copied from a shot.':o.err||STAGES[o.stage].name+', kick '+(o.kick+1)+' of '+(o.path?LEVELS.length:5)+'.'+(o.v!==VER?' Saved on version '+o.v+' of the game and this is version '+VER+', so it may play out differently.':' Ready to show.')}
+function checkPaste(){const t=$('pst').value,o=t.trim()?readShot(t):null;$('psg').disabled=!o||!!o.err;$('psm').textContent=!o?'Paste the text you copied from a shot.':o.err||STAGES[o.stage].name+', '+(o.path?kickName(o.kick,true):'kick '+(o.kick+1)+' of 5')+'.'+(o.v!==VER?' Saved on version '+o.v+' of the game and this is version '+VER+', so it may play out differently.':' Ready to show.')}
 /* ---- The menu while taking a kick ----
    How hard each part of a kick is, out of five, against the easiest and hardest on the path. Nothing lit means it plays no part. */
 function aspects(k){const s=k.st,w=Math.hypot(k.wind,k.wz)*10,deg=Math.abs(k.phi)*180/Math.PI,kids=men(k).filter(m=>m.k<.85).length,five=v=>clamp(Math.ceil(v*5),1,5);
@@ -1563,13 +1555,13 @@ function aspects(k){const s=k.st,w=Math.hypot(k.wind,k.wz)*10,deg=Math.abs(k.phi
   s.open?['Goalkeeper','None',0]:['Goalkeeper','Reacts in '+s.react.toFixed(2)+' s, dives '+Math.round(s.speed*2.237)+' mph',five((.31-s.react)/.085*.5+(s.speed-2.75)/2.2*.5)],
   ['Meter speed',s.sweep.toFixed(1)+' s there and back',five((3.35-s.sweep)/1.55)]]}
 let menuDraws=0;const paused=()=>!$('mn').hidden;
-function openMenu(){if(live||paused())return;audio();const b=S.path&&BOSS[S.kick],nm=STAGES[S.stage].name,sd=S.side,sh=S.demo||!S.path&&!sd;$('mnh').textContent=b||nm;$('mns').textContent=sd?'Challenge, kick '+(sd.i+1)+' of 5. '+sd.res.filter(Boolean).length+' scored so far':sh?'Shared shot':(b?nm+', boss kick '+(S.kick+1):'Kick '+(S.kick+1)+(S.kick>=EXPERT?', '+THEME[(S.kick-EXPERT)/5|0].toLowerCase():' of '+LEVELS.length))+'. '+(phase==='after'?S.tries+(S.tries===1?' try':' tries')+' so far':'Try '+(S.tries+1));
+function openMenu(){if(live||paused())return;audio();const b=S.path&&BOSS[S.kick],nm=STAGES[S.stage].name,sd=S.side,sh=S.demo||!S.path&&!sd;$('mnh').textContent=b||nm;$('mns').textContent=sd?'Challenge, kick '+(sd.i+1)+' of 5. '+sd.res.filter(Boolean).length+' scored so far':sh?'Shared shot':(b?nm+', boss kick '+kickNo(S.kick):S.kick>=EXPERT?Cap(kickName(S.kick))+', '+THEME[(S.kick-EXPERT)/5|0].toLowerCase():Cap(kickName(S.kick,true)))+'. '+(phase==='after'?S.tries+(S.tries===1?' try':' tries')+' so far':'Try '+(S.tries+1));
  $('mnl').innerHTML=aspects(K).map(([a,t,n])=>`<li><span><b>${a}</b>${t}</span><i data-n="${n}" role="img" aria-label="${n} out of 5">${[1,2,3,4,5].map(q=>`<u${q<=n?' class="on"':''}></u>`).join('')}</i></li>`).join('');
  $('mnr').hidden=sh;$('mnr').textContent=sd?'Start again':'Restart kick';$('rpi').hidden=!last;$('quit').style.gridColumn=sh!==!last?'1/-1':'';$('mn').hidden=false;$('mnx').focus({preventScroll:true})}
 /* ---- The menu on the start screen: which version this is, and the settings ---- */
 const SETS=[['hs1','Sound',()=>!mute,v=>{mute=!v;save.sound=v;sndLabel()}],['hs2','Vibration',()=>save.buzz!==false,v=>{save.buzz=v;if(v)buzz(30)}],['hs3','Slow motion',()=>save.slow!==false,v=>{save.slow=v}]];
-let sure=0;function homeSets(){for(const[i,n,on]of SETS){$(i).textContent=n+': '+(on()?'on':'off');$(i).setAttribute('aria-pressed',on())}$('hrs').textContent=sure?'Tap again to erase everything':'Start again from kick 1';$('hrs').classList.toggle('sure',!!sure);$('hrs').hidden=!save.at&&!save.tries&&!Object.keys(save.ach).length&&!Object.keys(save.medals||{}).length}
-function homeMenu(){if(phase!=='home')return;audio();sure=0;const n=Object.keys(save.medals||{}).length,at=save.at;$('hmv').textContent='Version '+VER;$('hmp').textContent=(at>=LEVELS.length?'All '+at+' kicks scored':at+' of '+LEVELS.length+' kicks scored')+', '+(n||'no')+(n===1?' medal':' medals')+' won';homeSets();$('hm').hidden=false;$('hmx').focus({preventScroll:true})}
+let sure=0;function homeSets(){for(const[i,n,on]of SETS){$(i).textContent=n+': '+(on()?'on':'off');$(i).setAttribute('aria-pressed',on())}$('hrs').textContent=sure?'Tap again to erase everything':'Start again from the beginning';$('hrs').classList.toggle('sure',!!sure);$('hrs').hidden=!save.at&&!save.tries&&!Object.keys(save.ach).length&&!Object.keys(save.medals||{}).length}
+function homeMenu(){if(phase!=='home')return;audio();sure=0;const n=Object.keys(save.medals||{}).length,at=Math.max(0,save.at-TRAIN);$('hmv').textContent='Version '+VER;$('hmp').textContent=(at>=TOTAL?'All '+at+' kicks scored':at+' of '+TOTAL+' kicks scored')+', '+(n||'no')+(n===1?' medal':' medals')+' won';homeSets();$('hm').hidden=false;$('hmx').focus({preventScroll:true})}
 /* Debug: every kick and challenge can be opened, without changing how far along the path you are */
 const dbgShow=()=>{$('dbg').textContent='Debug: '+(save.debug?'on':'off');$('dbg').setAttribute('aria-pressed',!!save.debug);if(save.debug)document.documentElement.dataset.dbg=1;else delete document.documentElement.dataset.dbg};dbgShow();$('dbg').onclick=()=>{audio();save.debug=!save.debug;store();dbgShow();drawMap(save.at)};
 $('mnv').textContent='Version '+VER;$('hmb').onclick=homeMenu;$('hmx').onclick=()=>closeDlg();$('hm').onclick=e=>{if(e.target===$('hm'))closeDlg()};
@@ -1589,15 +1581,15 @@ $('unx').onclick=()=>{audio();closeDlg()};$('acb').onclick=openAch;$('acx').oncl
 $('rpa').onclick=e=>{const b=e.target.closest('[data-c]');if(b){rp.cam=b.dataset.c;rp.snap=true;camList(false);rpui()}};$('rpt').oninput=e=>{rp.on=false;rp.t=e.target.value/1000*last.f[last.f.length-1].t;rpui()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlgOpen()){if(live)$('rpa').hidden?closeReplay():camList(false);else if(!['home','end','hop'].includes(phase))openMenu()}});const sndLabel=()=>{$('snd').textContent='Sound: '+(mute?'off':'on');$('snd').setAttribute('aria-pressed',!mute)};sndLabel();$('snd').onclick=()=>{mute=!mute;save.sound=!mute;store();audio();sndLabel()};
 addEventListener('resize',()=>{menuDraws=2;if($('ps').hidden){size();if(phase==='home'){drawMap(save.at);heroPose(0);scrollMap(Math.min(save.at,LEVELS.length-1))}}});/* the phone's keyboard opening is not a change of screen */
 document.fonts&&document.fonts.ready.then(()=>{if(G)G.windK=null});
-function boot(d){size();home();if(!G){$('mt').textContent='The 3D graphics did not load. Reload to try again.';$('mt').hidden=false;$('play').disabled=true}if(d&&d.at>=0&&d.at<LEVELS.length)startKick(d.at);requestAnimationFrame(loop)}
+function boot(d){size();home();if(!G){$('mt').textContent='The 3D graphics did not load. Reload to try again.';$('mt').hidden=false;$('play').disabled=true}if(d&&d.n===LEVELS.length&&d.at>=0&&d.at<LEVELS.length)startKick(d.at);requestAnimationFrame(loop)}
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>{const s=(live||{S}).S;return['home','end'].includes((live||{phase}).phase)||s.demo||!s.path?{}:{at:s.kick}});
+if(hot&&hot.snapshot)hot.snapshot(()=>{const s=(live||{S}).S;return['home','end'].includes((live||{phase}).phase)||s.demo||!s.path?{}:{at:s.kick,n:LEVELS.length}});
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 </script><script>
 /* Installed-app extras: work offline, and offer to install */
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 {let ask=null;const b=document.getElementById('inst');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});b.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice.catch(()=>{});ask=null;b.hidden=true};addEventListener('appinstalled',()=>{b.hidden=true})}
 /* Check for updates: fetches the newest version now, instead of the next time the app is opened */
-if('serviceWorker' in navigator){const u=document.getElementById('upd');u.hidden=false;let busy=false;u.onclick=async()=>{if(busy)return;busy=true;u.textContent='Checking…';try{const g=await navigator.serviceWorker.getRegistration();if(!g)throw 0;await g.update();const w=g.installing||g.waiting;if(!w){u.textContent='You have the latest version'}else{u.textContent='Updating…';if(w.state!=='activated')await new Promise((y,n)=>w.addEventListener('statechange',()=>w.state==='activated'?y():w.state==='redundant'&&n()));location.reload();return}}catch(e){u.textContent='Could not check. Are you online?'}busy=false;setTimeout(()=>{u.textContent='Check for updates'},4000)}}
+if('serviceWorker' in navigator){const u=document.getElementById('upd');u.hidden=false;let busy=false;u.onclick=async()=>{if(busy)return;busy=true;u.textContent='Checking…';try{const g=await navigator.serviceWorker.getRegistration();if(!g)throw 0;await g.update();for(let i=0;i<20&&!(g.installing||g.waiting);i++)await new Promise(y=>setTimeout(y,100));/* the app may be fetching it by itself already, and that can show up a moment later */const w=g.installing||g.waiting;if(!w){/* or it may have arrived since the game was opened, so compare the stored copy with the one running */const m=/const VER=(\d+)/.exec(await(await fetch('index.html')).text());if(m&&+m[1]!==VER){u.textContent='Updating…';location.reload();return}u.textContent='You have the latest version'}else{u.textContent='Updating…';if(w.state!=='activated')await new Promise((y,n)=>w.addEventListener('statechange',()=>w.state==='activated'?y():w.state==='redundant'&&n()));location.reload();return}}catch(e){u.textContent='Could not check. Are you online?'}busy=false;setTimeout(()=>{u.textContent='Check for updates'},4000)}}
 </script>
 </body></html>
