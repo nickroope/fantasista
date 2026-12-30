@@ -498,7 +498,7 @@ function draw3(dt){netFor(K);G.goalA.visible=!(G.goalB.visible=boxNet(K));const 
   const g=onGoal(clamp(R.f.x,-HW-.3,HW+.3)*.92,0,K),look=new T.Vector3(g.x,clamp(R.f.y,.7,2.5),-g.z),q0=cam.quaternion.clone();cam.position.y+=2.1*zz;cam.position.lerp(look,.28*zz);cam.lookAt(look);cam.quaternion.copy(q0.slerp(cam.quaternion.clone(),zz));cam.fov=G.fov*mix(1,.42,zz);cam.updateProjectionMatrix();G.zoomed=true}
  else if(G.zoomed&&!live&&!drama.line){G.zoomed=false;cam.fov=G.fov;cam.updateProjectionMatrix()}
  if(drama.line&&!calm&&!live&&R&&R.sim&&R.sim.line){/* goal-line camera: swings round to look along the line as the ball comes off the post or bar */
-  const u=drama.line,e=u*u*u*(u*(u*6-15)+10),L=R.sim.key,cp=R.cam||(R.cam=lineCam(R)),pp=onGoal(cp[0],cp[2],K),bg=offGoal(ball.x,ball.z,K),far=R.via?mix(.6,.92,ease(clamp(((phase==='after'?callT(R)+pt:pt-K.T*R.s)-R.sim.tw)/.12,0,1))):R.sim.hit==='post'?.6:.45,lt=onGoal(mix(L.x,bg.t,far),mix(clamp(L.d,-.2,.4),bg.d,far),K),aim2=clamp(u*2.6,0,1),turn=aim2*aim2*(3-2*aim2);/* it turns to the ball first and never lets go of it, then settles on the line */
+  const u=drama.line,e=u*u*u*(u*(u*6-15)+10),L=R.sim.key,cp=R.cam||(R.cam=lineCam(R)),pp=onGoal(cp[0],cp[2],K),bg=offGoal(ball.x,ball.z,K),far=R.via?mix(.6,.92,ease(clamp(((phase==='after'?callT(R)+pt:pt-K.T*R.s)-R.sim.tw)/.12,0,1))):R.sim.hit==='post'?.6:mix(.45,.8,clamp((-.6-L.d)/.4,0,1))/* landing well in front of the line: stay with the ball */,lt=onGoal(mix(L.x,bg.t,far),mix(clamp(L.d,-.2,.4),bg.d,far),K),aim2=clamp(u*2.6,0,1),turn=aim2*aim2*(3-2*aim2);/* it turns to the ball first and never lets go of it, then settles on the line */
   const P3=new T.Vector3(pp.x,cp[1],-pp.z),L3=new T.Vector3(lt.x,R.sim.down?clamp(ball.y*.45,.15,.75):Math.max(.15,ball.y<1?ball.y*.8:ball.y-.2),-lt.z),q0=cam.quaternion.clone();cam.position.lerp(P3,e);cam.lookAt(new T.Vector3(ball.x,ball.y,-ball.z).lerp(L3,e));cam.quaternion.copy(q0.slerp(cam.quaternion.clone(),turn));
   cam.fov=mix(cam.fov,(W>H?34:44),e);cam.updateProjectionMatrix();G.zoomed=true}
  {const v=(!live||rp.cam==='orig')&&R&&R.sim&&R.sim.line&&!calm?ease(live?rp.v?rp.v.line:0:drama.line):0;G.sheet.visible=v>0||phase==='home';/* also present, fully clear, on the menu: the phone gets it ready there and not in the middle of a shot */G.sheet.material.opacity=.26*v}
@@ -604,45 +604,45 @@ const LEVELS=[
  [134,11,18,0,-.35,-1,60,0,0,3,4.3,.3,3,0,0],
  [135,11,18,0,-1.6,-1,1.2,0,0,2,4,.34,2.5,0,0],
  [136,11,18,0,-1.6,-1,1.1,1.2,0,2,4,.34,2.5,0,0],
- [50,7,17.5138,0,-1.7921,-1,1.9698,0,0,2,3.52,0.318,2.73,0,3],
- [51,7,18.0271,-0.268,1.4832,1,-2.0775,0.0846,0.0905,3,4.02,0.32,2.62,0,2],
- [52,7,18.6298,0.3678,1.042,1,-2.2,0.0876,0.0492,3,4.03,0.318,2.7,0,5],
- [53,7,18.0641,0,-1.3402,-1,2.2,0.148,0.2209,3,3.47,0.309,2.6,0,6],
- [54,7,21.3521,-0.6368,0.8941,1,-1.8395,0.1334,0.0827,3,4.2,0.317,2.6,0,1],
- [55,7,19.8798,-0.2152,1.0014,1,-2.1199,-0.1189,-0.176,4,3.32,0.299,2.73,0,6],
- [56,7,21.1003,0.4224,-0.409,-1,1.6665,0.3368,0.1649,5,3.06,0.293,3.23,0,10],
- [0,4,17.5683,0.0326,-1.716,-1,1.2916,0,0,2,3.38,0.32,2.75,0,0],
- [1,4,18.2087,-0.1891,1.6863,1,-1.4103,0,0,2,3.36,0.318,2.69,0,0],
- [2,4,18.3464,0.3322,-1.4557,-1,1.7233,0,0,3,3.44,0.315,2.99,0,0],
- [3,4,18.109,-0.0757,-1.3012,-1,2.0743,0,0,3,3.42,0.3,2.64,0,0],
- [4,4,20.2375,-0.5469,1.0864,1,-1.7872,0,0,3,3.24,0.315,3.05,0,0],
- [5,4,17.924,-0.2868,1.4268,1,-1.5218,0,0,3,3.4,0.304,2.61,0,0],
- [6,4,21.5265,0.6273,-0.7919,-1,1.4497,0,0,3,3.05,0.306,2.86,0,0],
- [7,0,17.7829,0.1722,-1.4865,-1,1.616,0.1509,-0.242,3,3.42,0.303,2.63,0,0],
- [8,0,18.8621,-0.3643,1.3522,1,-1.3626,0.3104,0.3954,3,3.5,0.308,2.76,0,0],
- [9,0,22.2205,-0.6888,0.7891,1,-1.8076,-0.4096,0.1794,3,3.39,0.307,2.74,0,0],
- [10,0,17.2095,-0.0334,-1.3168,-1,1.4345,0.6733,-0.1446,3,3.5,0.3,2.6,0,0],
- [11,0,19.578,0.2198,-1.2817,-1,1.6469,-0.7234,-0.3474,3,3.3,0.295,3.48,0,0],
- [12,0,23.9626,-0.7692,0.5574,1,-1.8329,0.4948,-0.068,3,3.4,0.319,2.95,0,0],
- [13,0,22.1157,-0.5457,0.5293,1,-0.8039,-0.3454,-1.275,4,3.43,0.313,2.71,0,0],
+ [50,7,17.5138,0,-1.7921,-1,1.9698,0,0,2,2.94,0.318,2.73,0,3],
+ [51,7,18.0271,-0.268,1.4832,1,-2.0775,0.0846,0.0905,3,3.01,0.32,2.62,0,2],
+ [52,7,18.6298,0.3678,1.042,1,-2.2,0.0876,0.0492,3,3.01,0.318,2.7,0,5],
+ [53,7,18.0641,0,-1.3402,-1,2.2,0.148,0.2209,3,2.94,0.309,2.6,0,6],
+ [54,7,21.3521,-0.6368,0.8941,1,-1.8395,0.1334,0.0827,3,3.03,0.317,2.6,0,1],
+ [55,7,19.8798,-0.2152,1.0014,1,-2.1199,-0.1189,-0.176,4,2.92,0.299,2.73,0,6],
+ [56,7,21.1003,0.4224,-0.409,-1,1.6665,0.3368,0.1649,5,2.88,0.293,3.23,0,10],
+ [0,4,17.5683,0.0326,-1.716,-1,1.2916,0,0,2,2.92,0.32,2.75,0,0],
+ [1,4,18.2087,-0.1891,1.6863,1,-1.4103,0,0,2,2.92,0.318,2.69,0,0],
+ [2,4,18.3464,0.3322,-1.4557,-1,1.7233,0,0,3,2.93,0.315,2.99,0,0],
+ [3,4,18.109,-0.0757,-1.3012,-1,2.0743,0,0,3,2.93,0.3,2.64,0,0],
+ [4,4,20.2375,-0.5469,1.0864,1,-1.7872,0,0,3,2.91,0.315,3.05,0,0],
+ [5,4,17.924,-0.2868,1.4268,1,-1.5218,0,0,3,2.93,0.304,2.61,0,0],
+ [6,4,21.5265,0.6273,-0.7919,-1,1.4497,0,0,3,2.88,0.306,2.86,0,0],
+ [7,0,17.7829,0.1722,-1.4865,-1,1.616,0.1509,-0.242,3,2.93,0.303,2.63,0,0],
+ [8,0,18.8621,-0.3643,1.3522,1,-1.3626,0.3104,0.3954,3,2.94,0.308,2.76,0,0],
+ [9,0,22.2205,-0.6888,0.7891,1,-1.8076,-0.4096,0.1794,3,2.93,0.307,2.74,0,0],
+ [10,0,17.2095,-0.0334,-1.3168,-1,1.4345,0.6733,-0.1446,3,2.94,0.3,2.6,0,0],
+ [11,0,19.578,0.2198,-1.2817,-1,1.6469,-0.7234,-0.3474,3,2.91,0.295,3.48,0,0],
+ [12,0,23.9626,-0.7692,0.5574,1,-1.8329,0.4948,-0.068,3,2.93,0.319,2.95,0,0],
+ [13,0,22.1157,-0.5457,0.5293,1,-0.8039,-0.3454,-1.275,4,2.93,0.313,2.71,0,0],
  [57,8,17.478,0.1362,-1.2772,-1,1.7886,0.2171,0.031,4,2.95,0.3,3.08,0.05,0],
- [58,8,20.0049,-0.4796,0.8848,1,-1.208,-0.0306,-0.2408,4,3.22,0.288,2.92,0.06,0],
- [59,8,24.935,-0.8125,-0.0737,-1,1.8809,0.2033,-0.0878,4,3.46,0.294,2.91,0.07,0],
+ [58,8,20.0049,-0.4796,0.8848,1,-1.208,-0.0306,-0.2408,4,2.90,0.288,2.92,0.06,0],
+ [59,8,24.935,-0.8125,-0.0737,-1,1.8809,0.2033,-0.0878,4,2.93,0.294,2.91,0.07,0],
  [60,8,17.6064,-0.0888,0.9463,1,-1.6108,-0.0448,0.2448,5,2.8,0.273,3.38,0.1,0],
  [61,8,18.1525,0.2711,-0.8823,-1,1.6004,0.324,-0.0537,5,2.96,0.287,3.37,0.13,0],
- [62,8,21.7703,-0.6146,0.825,1,-2.2,-0.2519,-0.08,4,3.29,0.296,3.6,0.13,0],
+ [62,8,21.7703,-0.6146,0.825,1,-2.2,-0.2519,-0.08,4,2.91,0.296,3.6,0.13,0],
  [63,8,18.1616,-0.316,0.8489,1,-0.9618,-0.261,0.454,5,2.95,0.294,3.18,0.09,0],
- [14,1,17.6577,0.1349,-1.5632,-1,0.5079,0.1566,0.1518,3,3.44,0.303,2.96,0.15,0],
+ [14,1,17.6577,0.1349,-1.5632,-1,0.5079,0.1566,0.1518,3,2.93,0.303,2.96,0.15,0],
  [15,1,20.1592,0.5515,-0.787,-1,1.5103,-0.147,0.071,4,3.01,0.289,3.14,0.17,0],
  [16,1,25.4012,-0.8181,0.5272,1,-2.2,-0.1372,0.0727,3,2.59,0.292,2.74,0.17,0],
  [17,1,18.7065,0.0325,1.0171,1,-2.0203,0.0904,-0.4078,4,2.66,0.29,3.34,0.16,0],
  [18,1,21.6144,0.418,-0.8605,-1,1.2909,0.0398,0.3113,4,2.56,0.271,2.94,0.22,0],
- [19,1,24.9926,0.8035,-0.498,-1,2.0597,-0.2751,0.2705,4,3.33,0.287,3.49,0.16,0],
- [20,1,25.6023,-0.9667,0.356,1,-1.6265,0.3894,0.1721,3,3.28,0.303,2.84,0.21,0],
+ [19,1,24.9926,0.8035,-0.498,-1,2.0597,-0.2751,0.2705,4,2.92,0.287,3.49,0.16,0],
+ [20,1,25.6023,-0.9667,0.356,1,-1.6265,0.3894,0.1721,3,2.91,0.303,2.84,0.21,0],
  [21,2,18.8458,-0.3883,1.3824,1,-1.5492,-0.0438,0.8077,3,2.64,0.266,3.62,0.24,0],
  [22,2,24.2898,0.7609,-0.5065,-1,2.1021,-1.0327,-0.0907,4,2.73,0.293,2.77,0.22,0],
  [23,2,25.0565,-0.0849,0.6472,1,-1.9579,-0.2683,-1.1632,4,2.73,0.268,3.67,0.27,0],
- [24,2,24.7776,-1.009,0.3462,1,-2.1626,0.4642,-0.519,3,3.45,0.279,2.94,0.28,0],
+ [24,2,24.7776,-1.009,0.3462,1,-2.1626,0.4642,-0.519,3,2.93,0.279,2.94,0.28,0],
  [25,2,24.3863,-0.5391,0.604,1,-2.2,-1.0872,1.0152,4,2.26,0.277,3.46,0.26,0],
  [26,2,23.8871,0.2956,-0.505,-1,1.5946,1.5975,0.0513,5,1.85,0.266,3.07,0.25,0],
  [27,2,26.9912,0.4433,-0.4434,-1,1.5789,0.5188,-1.1707,4,2.22,0.265,3.13,0.33,0],
@@ -650,7 +650,7 @@ const LEVELS=[
  [65,9,23.5299,0.5424,-0.7335,-1,1.969,-0.3976,-1.0458,4,2.65,0.279,3.41,0.29,0],
  [66,9,23.5947,-0.0934,-0.7075,-1,1.9666,-0.7298,-0.9773,4,2.21,0.279,3.11,0.27,0],
  [67,9,21.3262,-0.2789,0.9316,1,-1.2759,-0.8769,-1.0819,4,2.23,0.271,3.36,0.31,0],
- [68,9,25.385,0.8068,-0.3199,-1,1.8479,-1.4488,-0.4903,4,3.45,0.259,3.36,0.28,0],
+ [68,9,25.385,0.8068,-0.3199,-1,1.8479,-1.4488,-0.4903,4,2.93,0.259,3.36,0.28,0],
  [69,9,24.3341,0.439,-0.4904,-1,2.0088,1.5821,-0.0488,5,1.92,0.258,3.76,0.29,0],
  [70,9,27.828,0.0834,-0.2725,-1,2.2,-1.9462,-0.642,5,2.46,0.288,3.24,0.34,0],
  [28,6,23.146,-0.3708,0.7372,1,-1.2261,0,0,4,2.27,0.274,3.76,0.35,0],
@@ -686,7 +686,7 @@ const LEVELS=[
  [44,5,23.061,-0.667,0.7248,1,-2.2,-3.3353,-0.8349,4,2.16,0.278,3.77,0.24,0],
  [45,5,26.442,-0.155,0.7486,1,-1.2267,1.1216,3.4551,4,1.89,0.267,4.11,0.25,0],
  [46,5,26.5682,0.9089,-0.6016,-1,2.2,-2.1859,-2.0345,3,2.15,0.268,3.35,0.29,0],
- [47,5,23.0968,0.4585,-0.8183,-1,1.5405,2.2233,-3.5058,4,3.48,0.276,2.6,0.29,0],
+ [47,5,23.0968,0.4585,-0.8183,-1,1.5405,2.2233,-3.5058,4,2.94,0.276,2.6,0.29,0],
  [48,5,25.8652,-0.7346,0.5315,1,-1.2332,-3.8342,-0.1206,4,2.16,0.263,3.51,0.32,0],
  [49,5,25.8241,-0.2154,0.7264,1,-2.0171,-3.2843,-1.9048,4,2.13,0.266,3.93,0.29,0],
  [137,12,25.1808,0.3,-0.5028,-1,1.2323,0.1,-0.08,5,1.92,0.251,4.25,0.42,0],
@@ -704,13 +704,13 @@ const LEVELS=[
  [82,7,34.3029,0.0548,-0.4905,-1,1.2908,0.0587,0.679,6,2.69,0.267,3.75,0.25,18],
  [83,0,26.4658,-0.8661,0.9437,1,1.2692,-0.3091,0.4401,4,2.12,0.27,3.63,0.2,0],
  [84,0,25.6165,-0.9949,0.2842,1,0.7813,0.7838,-0.2414,4,2.61,0.267,3.68,0.2,0],
- [85,0,26.1409,0.9684,-0.2254,-1,1.477,0.4052,0.439,5,3.34,0.278,3.37,0.25,0],
+ [85,0,26.1409,0.9684,-0.2254,-1,1.477,0.4052,0.439,5,2.92,0.278,3.37,0.25,0],
  [86,0,23.7425,1.0833,-0.5024,-1,2.2,0.4792,-0.691,4,2.76,0.268,3.72,0.25,0],
  [87,0,24.8954,-1.1757,0.034,-1,2.2,-0.5111,-0.5439,4,2.2,0.268,3.65,0.3,0],
  [88,4,20.7176,-0.1003,-1.0204,-1,0.5937,0,0,4,1.98,0.243,3.67,0.2,0],
  [89,4,22.9307,0.4701,0.6172,1,-1.1489,0,0,4,2.02,0.244,4.43,0.2,0],
- [90,4,21.9717,0.6748,-0.8586,-1,0.4034,0,0,4,3.5,0.252,4.24,0.25,0],
- [91,4,25.161,-0.0294,0.4861,1,-0.5019,0,0,5,3.28,0.232,4.7,0.25,0],
+ [90,4,21.9717,0.6748,-0.8586,-1,0.4034,0,0,4,2.94,0.252,4.24,0.25,0],
+ [91,4,25.161,-0.0294,0.4861,1,-0.5019,0,0,5,2.91,0.232,4.7,0.25,0],
  [92,4,23.188,-0.343,0.5959,1,-1.2785,0,0,5,1.78,0.233,4.75,0.3,0],
  [93,8,20.7934,0,-1.0924,-1,0.6912,-0.0422,0.2305,6,1.77,0.251,4.04,0.4,0],
  [94,8,20.2818,0.3471,0.8404,1,-0.3738,0.096,-0.3109,6,1.82,0.252,4.29,0.42,0],
@@ -725,7 +725,7 @@ const LEVELS=[
  [103,2,33.0445,-0.165,-0.7036,-1,1.8904,-0.9132,0.7479,5,2.33,0.268,3.38,0.32,0],
  [104,2,35.6722,-0.4148,-0.0038,1,1.2374,1.1895,-0.0453,5,2.17,0.28,3.07,0.34,0],
  [105,2,30.5955,0.6302,-0.1014,-1,1.7815,-1.011,-0.1646,5,2.5,0.247,3.77,0.34,0],
- [106,2,31.6377,0.0415,0.7365,1,0.7579,0.9704,-0.8557,5,3.39,0.278,4.14,0.36,0],
+ [106,2,31.6377,0.0415,0.7365,1,0.7579,0.9704,-0.8557,5,2.93,0.278,4.14,0.36,0],
  [107,2,36.1845,-0.1993,0.193,1,1.8114,-0.6523,0.8982,5,1.98,0.249,4.27,0.36,0],
  [108,9,26.9477,-0.8909,0.9978,1,-2.2,-0.7153,-0.6511,4,2.19,0.26,4.1,0.34,0],
  [109,9,24.9953,0.9967,-0.3273,-1,1.1163,1.0319,-0.1046,4,2.64,0.263,3.49,0.34,0],
@@ -742,15 +742,15 @@ const LEVELS=[
  [120,3,35.6506,-0.0808,0.6041,1,1.3203,-0.258,0.789,6,2.25,0.251,4.08,0.44,0],
  [121,3,25.2363,0.7481,0.5253,1,0.5784,-0.841,0.0571,6,2.09,0.239,4.16,0.46,0],
  [122,3,35.175,0.0317,0.3919,1,1.7665,-0.6409,-0.631,6,1.79,0.235,3.95,0.46,0],
- [123,10,29.4355,-0.2352,0.245,1,-1.2122,-0.2872,-1.1984,5,3.5,0.249,4.18,0.42,0],
- [124,10,25.9679,-0.9416,-0.4396,-1,2.0879,-1.0539,-0.7671,5,3.47,0.266,3.78,0.42,0],
- [125,10,29.1637,0.081,-0.6982,-1,1.7188,0.1008,-1.2424,6,3.5,0.264,4.32,0.44,0],
+ [123,10,29.4355,-0.2352,0.245,1,-1.2122,-0.2872,-1.1984,5,2.94,0.249,4.18,0.42,0],
+ [124,10,25.9679,-0.9416,-0.4396,-1,2.0879,-1.0539,-0.7671,5,2.94,0.266,3.78,0.42,0],
+ [125,10,29.1637,0.081,-0.6982,-1,1.7188,0.1008,-1.2424,6,2.94,0.264,4.32,0.44,0],
  [126,10,25.5127,0.5097,-0.042,-1,0.6787,0.5965,-1.0671,6,2.16,0.246,4.25,0.46,0],
  [127,10,33.1224,-0.0939,0.0962,-1,1.8538,-0.1227,-1.3032,6,2.55,0.243,3.98,0.48,0],
- [128,5,28.6098,-0.4924,-0.7727,-1,1.8656,-1.2341,0.5091,5,3.17,0.254,4.26,0.42,0],
+ [128,5,28.6098,-0.4924,-0.7727,-1,1.8656,-1.2341,0.5091,5,2.90,0.254,4.26,0.42,0],
  [129,5,25.2367,1.0522,0.1475,-1,1.5206,0.5615,-1.1869,5,2.09,0.239,3.79,0.44,0],
  [130,5,34.647,0.1188,-0.1536,-1,2.2,-0.6974,-1.0452,6,2.85,0.24,3.63,0.46,0],
- [131,5,27.8616,-0.8776,0.3644,1,2.2,-1.3399,-1.3564,6,3.24,0.259,3.54,0.48,0],
+ [131,5,27.8616,-0.8776,0.3644,1,2.2,-1.3399,-1.3564,6,2.91,0.259,3.54,0.48,0],
  [132,5,35.2049,-0.2749,-0.3669,-1,1.8078,1.4,0.1234,6,1.82,0.245,4.11,0.5,0]].map(([id,p,D,phi,wx,side,kx,wind,wz,n,sweep,react,speed,jump,kids])=>({id,p,n,kids,q:{D,phi,wx,side,kx,wind,wz},st:{...STAGES[p],sweep,react,speed,jump,open:kx>50}}));
 const BOSS={};Object.entries({"6":"The Narrow Angle","13":"The Sea Breeze","20":"The Tightrope","27":"The Long Climb","34":"The Great Wall","42":"The Thunderbolt","49":"The Eye of the Storm","143":"The Cup Final","150":"Coach Is Watching","56":"The Family Wall","63":"Last Goal Wins","70":"Over the Edge","77":"Clear for Take-off","82":"The Long Walk","87":"The Letterbox","92":"The Cat","97":"The Barricade","102":"The Far Corner","107":"The Summit","112":"The Ledge","117":"The Locked Door","122":"The Cannon","127":"Full Steam","132":"The Impossible Kick"}).forEach(([id,t])=>BOSS[LEVELS.findIndex(l=>l.id===+id)]=t);
 const EXPERT=96,THEME=['Long shots','Tight angles','The super keeper','Six in the wall','Wide and long','Very long range','Tight corners','No way through','Under the lights','Into the wind','Everything at once'];/* the second visits start after this many kicks, five at each place */
@@ -893,11 +893,11 @@ function rebound(p,v,first,at,steps=660,guard=null,sky=null){const dt=1/240,pts=
  const catchBy=(f,x,n)=>{let h=held[f];if(x<=0){if(h){h.end=i0;held[f]=null}return}const vn=v[0]*n[0]+v[1]*n[1]+v[2]*n[2];if(!h){h=held[f]={i:i0,t:i0*dt,f,n,a:clamp(Math.abs(vn)/14,0,1),d:[],q:[],end:1e9};if(vn>.35)nets.push(h)}
   const l=Math.max(.3,netLoose(p,f)),k=(f?430:220)/l,c=vn>0?(f?30:18)/Math.sqrt(l):0,push=vn>0?k*x+c*vn:k*.065*x/* most of the energy is lost in the cords */,dv=Math.min(push*dt,vn>0?vn+.4:9);for(let j=0;j<3;j++)v[j]-=n[j]*dv;
   const g=Math.exp(-(1.6+3*Math.min(x,.5))*dt);for(let j=0;j<3;j++)if(!n[j])v[j]*=j===1?1-(1-g)*.6:g;/* a little drag along the net, so it still falls */h.d.push(x);h.q.push([...p])};let i0=0;const[hit,n0]=first,under=hit==='bar'?n0[1]<=1/3:-Math.sign(at[0])*n0[0]>=-1/3&&!(n0[2]>.5&&Math.abs(at[0])>HW);/* did it strike the two-thirds of the bar or post that faces into the goal (and not the back of a post from outside)? */
- let blocked=false,tB=-1,bPart='',tG=-1,tOut=-1,land=null,reach=-9,tR=0,deep=-9,inGoal=false,wood=null,was=Math.min(p[2],0);p=[...p];v=[...v];const p0=[...p];
+ let blocked=false,tB=-1,bPart='',tG=-1,tOut=-1,land=null,reach=-9,tR=0,deep=-9,inGoal=false,wood=null,also=null/* the other part of the frame, if it strikes both the post and the bar before it is in */,was=Math.min(p[2],0);p=[...p];v=[...v];const p0=[...p];
  /* a bounce off the round frame: out of the surface, and turned back along the direction it faces */
  const knock=([,n,over=0])=>{const vn=v[0]*n[0]+v[1]*n[1]+v[2]*n[2];for(let j=0;j<3;j++)p[j]+=n[j]*over;if(vn<0)for(let j=0;j<3;j++)v[j]=(v[j]-1.55*vn*n[j])*.97};
  knock(first);pts.push([...p]);/* the bounce starts exactly where the ball touched, with nothing skipped */
- for(let i=1;i<=steps;i++){i0=i;const man=guard&&Math.abs(p[2]+KEEP.z)<1.7?guard(i*dt):null;/* moved in quarters of a step, about 2 cm, so a fast ball can never sink into a post */const fl=sky&&!sky.off?(sky.now=i*dt,sky.acc(i*dt,v)):null,gr=fl?sky.g:9.8;/* still flying after a touch off the wall: it keeps its swerve, the wind and the same dip until it lands or hits something */for(let m=0;m<4;m++){v[1]-=gr*dt/4;if(fl){v[0]+=fl[0]*dt/4;v[2]+=fl[1]*dt/4;v[1]+=fl[2]*dt/4}for(let j=0;j<3;j++)p[j]+=v[j]*dt/4;if(sky)sky.wall(p,v);const c=Math.abs(p[2])<.2?touch(p):null;if(c){if(!wood&&i*dt>.012)wood={i,t:(i-1)*dt+(m+1)*dt/4,p:[...p],v:[...v],c};knock(c);if(sky)sky.off=true}if(man){const g=keeperGapTo(man,p);if(g.gap<0){const vn=v[0]*g.n[0]+v[1]*g.n[1]+v[2]*g.n[2];for(let j=0;j<3;j++)p[j]-=g.n[j]*g.gap;if(vn<0){for(let j=0;j<3;j++)v[j]=(v[j]-1.3*vn*g.n[j])*.92;blocked=true;if(tB<0){tB=i*dt;bPart=g.part}if(sky)sky.off=true}}}}
+ for(let i=1;i<=steps;i++){i0=i;const man=guard&&Math.abs(p[2]+KEEP.z)<1.7?guard(i*dt):null;/* moved in quarters of a step, about 2 cm, so a fast ball can never sink into a post */const fl=sky&&!sky.off?(sky.now=i*dt,sky.acc(i*dt,v)):null,gr=fl?sky.g:9.8;/* still flying after a touch off the wall: it keeps its swerve, the wind and the same dip until it lands or hits something */for(let m=0;m<4;m++){v[1]-=gr*dt/4;if(fl){v[0]+=fl[0]*dt/4;v[2]+=fl[1]*dt/4;v[1]+=fl[2]*dt/4}for(let j=0;j<3;j++)p[j]+=v[j]*dt/4;if(sky)sky.wall(p,v);const c=Math.abs(p[2])<.2?touch(p):null;if(c){if(!wood&&i*dt>.012)wood={i,t:(i-1)*dt+(m+1)*dt/4,p:[...p],v:[...v],c};if(!also&&hit&&c[0]!==hit&&tG<0&&v[0]*c[1][0]+v[1]*c[1][1]+v[2]*c[1][2]<0)also={w:c[0],t:(i-1)*dt+(m+1)*dt/4};knock(c);if(sky)sky.off=true}if(man){const g=keeperGapTo(man,p);if(g.gap<0){const vn=v[0]*g.n[0]+v[1]*g.n[1]+v[2]*g.n[2];for(let j=0;j<3;j++)p[j]-=g.n[j]*g.gap;if(vn<0){for(let j=0;j<3;j++)v[j]=(v[j]-1.3*vn*g.n[j])*.92;blocked=true;if(tB<0){tB=i*dt;bPart=g.part}if(sky)sky.off=true}}}}
   if(p[1]<BR){p[1]=BR;if(v[1]<0){if(sky)sky.off=true;if(!land){land={t:i*dt,x:p[0],d:p[2]};if(Math.abs(p[0])<HW)reach=p[2]}/* a real landing bounces; after that it rolls, losing pace gently */if(v[1]<-.5){v[1]*=-.5;v[0]*=.86;v[2]*=.86}else{v[1]=0;const sp=Math.hypot(v[0],v[2]),n=sp?Math.max(0,sp-(1.2+.5*sp)*dt)/sp:0;v[0]*=n;v[2]*=n}}}
   const mouth=Math.abs(p[0])<HW&&p[1]<GH,back=netDepth(p[1]);
   if(was<=0&&p[2]>0&&mouth)inGoal=true;else if(p[2]<0)inGoal=false;was=p[2];
@@ -912,13 +912,13 @@ function rebound(p,v,first,at,steps=660,guard=null,sky=null){const dt=1/240,pts=
   if(tOut<0&&(p[2]<-.9||(p[2]>.35&&!inGoal)))tOut=i*dt;
   pts.push([p[0],p[1],p[2]]);if(sky&&p[1]<=BR&&Math.abs(v[1])<.6&&Math.hypot(v[0],v[2])<.03)break/* at rest */}
  /* 'down' is the classic one: off the bar and bouncing on or near the line. */
- const goal=tG>=0,down=hit==='bar'&&!!land&&land.t>.05&&land.t<.9&&Math.abs(land.x)<HW&&Math.abs(land.d)<1.2,/* lands within 1.2 m of the line, either side */close=down,
+ const goal=tG>=0,down=hit==='bar'&&!!land&&land.t>.05&&land.t<.9&&Math.abs(land.x)<HW+(goal?0:.4)/* or just outside the post: nobody can tell until it is down */&&Math.abs(land.d)<1.2,/* lands within 1.2 m of the line, either side */close=down,
   /* off the post and back across the face of the goal: moving along the line faster than it comes away from it */
   w=pts[Math.min(12,pts.length-1)],along=-Math.sign(at[0])*(w[0]-p0[0]),across=hit==='post'&&along>0&&along>p0[2]-w[2],
   /* The second, goal-line slow motion is only for real line calls: off the post and in, or back across the face of the goal, or under 10 cm from being a goal, or down off the bar and landing within 1.2 m of the line */
   line=under&&(hit==='post'?goal||(first[3]!==undefined?first[3]:Math.abs(at[0])-(HW-BR))<.1/* under 10 cm from going in cleanly */||across||(tR>.02&&deep>p0[2]+.02&&deep>-.3):close),
   tK=goal?tG:down?land.t:tR,q=pts[Math.min(pts.length-1,Math.round(tK*240))]||at,key=down?{t:tK,x:land.x,y:BR,d:land.d}:{t:tK,x:q[0],y:q[1],d:q[2]};
- return{pts,nets,wood,tG,tB,bPart,hit,under,goal,blocked,land,line,down,key,over:down?land.d-need:0,shy:Math.max(.01,need-(down?reach:deep)),wide:line&&!goal&&(()=>{for(let i=0;i<Math.min(pts.length,72);i++){const e=pts[i];if(e[2]>.06)return Math.abs(e[0])>HW||e[1]>GH}return false})(),tD:line?Math.max(.022,down?Math.max(tG,land.t+.005):goal?tG+.004:tR+.022):Math.max(.06,goal?tG:Math.min(tOut<0?1.5:tOut,1.5))}}
+ return{pts,nets,wood,also,tG,tB,bPart,hit,under,goal,blocked,land,line,down,key,over:down?land.d-need:0,shy:Math.max(.01,need-(down?reach:deep)),wide:line&&!goal&&(()=>{for(let i=0;i<Math.min(pts.length,72);i++){const e=pts[i];if(e[2]>.06)return Math.abs(e[0])>HW||e[1]>GH}return false})(),tD:line?Math.max(.022,down?Math.max(tG,land.t+.005):goal?tG+.004:tR+.022):Math.max(.06,goal?tG:Math.min(tOut<0?1.5:tOut,1.5))}}
 /* Where to film a line call from: close to the goal line, looking along it, with nothing between the camera and the ball.
    Tries spots at several distances and heights and keeps the one with the clearest view past the keeper and the post. */
 function lineCam(o){const m=o.sim,k=m.key,b=[0,k.t*.5,m.tD,m.tD+.03].map(t=>simAt(m,t)),solid=[];
@@ -1003,7 +1003,7 @@ function saveRoll(a,k,o){const T=flight(a,k),m=o.meet,b=m.ball,c=goalAt(a,k,m.u-
  if(p.held)return null;const go=[];if(m.part==='glove'&&b[1]>1.75)go.push([v[0]*.5,6.2,Math.min(7,sp*.32)]);if(m.part==='glove'&&Math.abs(b[0])>2.75)go.push([Math.sign(b[0])*8,1.4,4.5]);
  go.push([off[0]+side*1.6,Math.max(off[1],1.2),Math.min(off[2],-3.2)],[side*3,2,-6],[0,1.5,-9]);/* The real bounce off him comes first. If it goes in it is a goal, straight in or by way of the frame, and if it strikes the frame it plays out from there. Otherwise he beats it away. */
  let r=null;const via=w=>{r=rebound(b,w,['',[0,0,0]],b,2040,guard);const q=r.wood;if(!q||q.t>.5||(r.tG>=0&&r.tG<q.t))return null;const z=rebound(q.p,q.v,q.c,q.p,2040,t=>guard(q.t+t));if(!z.under&&!z.goal)return null;
-  const tD=q.t+(z.goal?z.tG+.004:Math.min(z.tD,.15));return{...z,under:true,line:true,down:false,wide:z.shy>.6,short:9,pre:r.pts.slice(0,q.i).concat([[...q.p]]),tw:q.t,at:q.p,nets:r.nets.filter(e=>e.t<q.t).concat(z.nets.map(e=>({...e,t:e.t+q.t}))),key:{...z.key,t:z.key.t+q.t},tD}};
+  const tD=q.t+(z.goal?z.tG+.004:Math.min(z.tD,.15));return{...z,under:true,line:true,down:false,wide:z.shy>.6,short:9,pre:r.pts.slice(0,q.i).concat([[...q.p]]),tw:q.t,at:q.p,also:z.also&&{...z.also,t:z.also.t+q.t},nets:r.nets.filter(e=>e.t<q.t).concat(z.nets.map(e=>({...e,t:e.t+q.t}))),key:{...z.key,t:z.key.t+q.t},tD}};
  /* How firm his hand is depends on how comfortably he got there: at full stretch the ball just clips it, with half a metre in hand he pushes it away */
  if(m.part==='glove'||o.spare>.3)/* and with time in hand he is behind it with his whole body */off[2]=mix(off[2],Math.min(off[2],-3.2),soft((o.spare-.05)/.45));const pure=via(off);if(pure)return pure;if(r.goal)return{...r,hit:'keeper',under:true,line:true,down:false,wide:false,short:9,own:true,tw:0,key:(q=>({t:r.tG,x:q[0],y:q[1],d:q[2]}))(r.pts[Math.min(r.pts.length-1,Math.round(r.tG*240))]),tD:r.tG+.004};for(const w of go){const z=via(w);if(z)return z;if(!r.goal)return r}return rebound(b,go[go.length-1],['',[0,0,0]],b,2040)}
 /* Off the keeper, back towards goal, and past the post or bar with under 15 cm to spare without touching it: a line call too.
@@ -1065,6 +1065,8 @@ const goalAt=(a,k,u)=>{const q=path(a,k,u),e=offGoal(q.x,q.z,k);return[e.t,q.y,e
 function rollOf(a,k,o){const kD=runOf(a,k,o.s),ds=.01/kD,c=goalAt(a,k,o.s),b=goalAt(a,k,o.s-ds),tt=ds*flight(a,k);return rebound(c,[0,1,2].map(j=>(c[j]-b[j])/tt),['',[0,0,0]],c,2040)}
 /* When the result is known, in seconds after the kick */
 const callT=o=>o.fired&&!o.sim.line&&!o.sim.goal?Math.min(o.sim.tD,.12):o.sim.tD;/* a heartbeat miss off the frame is called while the ball is still close */
+/* The other part of the frame, when a shot struck both by the time it is called: 'post', 'bar' or ''. And both in words, in the order it hit them. */
+const alsoHit=o=>o.sim&&o.sim.also&&o.sim.also.t<=callT(o)?o.sim.also.w:'',struck=o=>o.sim.hit+(alsoHit(o)?' and '+alsoHit(o):'');
 const callOf=o=>o.sim?callT(o):o.dfl?o.dfl.tC:0,landT=()=>K.T*R.s+callOf(R);
 
 /* What is shown after a shot. Top row: where it passed the wall, where it reached the goal, and the keeper (how far his gloves
@@ -1110,8 +1112,8 @@ const gaps=o=>o.fg,gapCm=v=>Math.max(1,Math.round(Math.abs(v)*100))+' cm';
 function goalMiss(o){const x=o.f.x,y=o.f.y,ox=Math.abs(x)-HW,oy=y-GH,side=x<0?'left':'right';
  if(o.kind==='wall')return[ox>0?'Wide':oy>0?'Over':'On target','without the wall',''];
  if(o.dfl)return o.kind==='goal'?['Goal','off the wall','good']:['On target','off the wall',''];
- if(o.via&&o.kind==='goal')return['Goal',o.sim.own?'off the keeper':'off keeper and '+o.sim.hit,'good'];
- if(o.sim&&!o.via)return[o.sim.goal?'Goal':'Miss','off the '+o.sim.hit,o.sim.goal?'good':'poor'];
+ if(o.via&&o.kind==='goal')return['Goal',o.sim.own?'off the keeper':(alsoHit(o)?'off keeper, ':'off keeper and ')+struck(o),'good'];
+ if(o.sim&&!o.via)return[o.sim.goal?'Goal':'Miss','off the '+struck(o),o.sim.goal?'good':'poor'];
  if(o.kind==='miss'){const off=Math.hypot(Math.max(0,ox),Math.max(0,oy));return[off<8?gapCm(o.gap):Math.round(off)+' m',ox>0?(oy>0?'over and wide':'wide '+side):'over the bar','poor'];}
  const q=gaps(o),post=Math.abs(q.post)<Math.abs(q.bar);return[gapCm(post?q.post:q.bar),post?(q.post<0?'outside ':'inside ')+side+' post':q.bar<0?'above the bar':'under the bar',o.kind==='goal'?'good':'']/* green for a goal, navy if it was on target but saved */}
 /* The picture on the middle card: the real goal, net, keeper and ball, filmed close up at the moment that mattered.
@@ -1178,11 +1180,11 @@ const aim=()=>({h:val[0],d:val[1]*2-1,w:val[2]*2-1,p:val[3]});
 const onGoalV=(t,d)=>{const p=onGoal(t,d,K);return{x:p.x,z:p.z-K.D}};
 function land(){const k=R.kind,p=path(aim(),K,R.s),q=path(aim(),K,R.s-.02),dt=.02*K.T,v={x:(p.x-q.x)/dt,y:(p.y-q.y)/dt,z:(p.z-q.z)/dt};
  let t='',sub='';
- if(k==='goal'){t=R.dfl?'Deflected in!':R.via?'In off the keeper!':R.sim?'Goal off the '+R.sim.hit+'!':R.top?'Top corner!':'Goal!';sub=(R.dfl?(R.dfl.sim.tB>=0&&R.dfl.sim.tB<R.dfl.sim.tG?'Off the wall, and the keeper could not keep it out':R.dfl.dived?'Off the wall, with the keeper going the other way':'Off the wall and past the keeper'):R.via?(R.sim.own?'He got a touch but could not keep it out':'Off the keeper, off the '+R.sim.hit+' and in'):lesson()?lesson()[5]:K.st.open?'Into the empty net':R.beat>0?'Beat the keeper by '+keeperCm(R)+' cm':'The '+(R.sim?R.sim.hit:'swerve')+' took it past the keeper');vel={x:v.x*.5,y:v.y*.4,z:v.z};roar(1);confetti()}
+ if(k==='goal'){t=R.dfl?'Deflected in!':R.via?'In off the keeper!':R.sim?'Goal off the '+struck(R)+'!':R.top?'Top corner!':'Goal!';sub=(R.dfl?(R.dfl.sim.tB>=0&&R.dfl.sim.tB<R.dfl.sim.tG?'Off the wall, and the keeper could not keep it out':R.dfl.dived?'Off the wall, with the keeper going the other way':'Off the wall and past the keeper'):R.via?(R.sim.own?'He got a touch but could not keep it out':'Off the keeper, off the '+struck(R)+', and in'):lesson()?lesson()[5]:K.st.open?'Into the empty net':R.beat>0?'Beat the keeper by '+keeperCm(R)+' cm':'The '+(R.sim?struck(R):'swerve')+' took it past the keeper');vel={x:v.x*.5,y:v.y*.4,z:v.z};roar(1);confetti()}
  else{
   if(k==='wall'){const d=R.dfl,w=path(aim(),K,wallS(aim(),K)),m=wallMiss(w.x,w.y,K),cm=Math.max(1,Math.round(m.d*100))+' cm '+m.t;t=d.how==='post'||d.how==='bar'?'Off the '+d.how+'!':d.how==='over'||d.how==='wide'?'Deflected':'Blocked';sub=t==='Blocked'?cm:'Off the wall and '+(d.how==='over'?'over':d.how==='wide'?'wide':'onto the '+d.how)+'. It was '+cm;vel=null}
-  if(k==='save'){t='Saved';sub=R.dfl?'After a deflection off the wall':R.via?(R.sim.near?'Off the keeper and '+Math.max(1,Math.round(R.sim.near.gap*100))+' cm past the '+R.sim.near.w:'Off the keeper, then off the '+R.sim.hit):R.plan.held?'Caught, with '+keeperCm(R)+' cm to spare':R.part==='glove'||R.part==='arm'?'The keeper had '+keeperCm(R)+' cm to spare':'Blocked with his '+(R.part==='leg'?'legs':R.part);thud()}
-  if(k==='post'){t=R.sim.line&&!R.sim.wide&&(R.sim.down||R.sim.shy<.15)?'Not over the line!':'Off the '+R.sim.hit+'!';sub=R.sim.line&&!R.sim.wide?(R.sim.down?'Down off the bar, ':'Off the '+R.sim.hit+', ')+Math.max(1,Math.round(R.sim.shy*100))+' cm from crossing':R.sim.short<.6?Math.max(1,Math.round(R.sim.short*100))+' cm from a goal':'So close'}
+  if(k==='save'){t='Saved';sub=R.dfl?'After a deflection off the wall':R.via?(R.sim.near?'Off the keeper and '+Math.max(1,Math.round(R.sim.near.gap*100))+' cm past the '+R.sim.near.w:'Off the keeper, then off the '+struck(R)):R.plan.held?'Caught, with '+keeperCm(R)+' cm to spare':R.part==='glove'||R.part==='arm'?'The keeper had '+keeperCm(R)+' cm to spare':'Blocked with his '+(R.part==='leg'?'legs':R.part);thud()}
+  if(k==='post'){t=R.sim.line&&!R.sim.wide&&(R.sim.down||R.sim.shy<.15)?'Not over the line!':'Off the '+struck(R)+'!';sub=R.sim.line&&!R.sim.wide?(R.sim.down?'Down off the '+struck(R)+', ':'Off the '+struck(R)+', ')+Math.max(1,Math.round(R.sim.shy*100))+' cm from crossing':R.sim.short<.6?Math.max(1,Math.round(R.sim.short*100))+' cm from a goal':'So close'}
   if(k==='miss'){t=R.near?'Just wide!':'Missed';if(R.f.y>GH+.13){t=R.near?'Just over!':'Over the bar';sub=K.wz>.5?'The wind behind carried it':val[3]>.6?'Less power brings it down sooner':'Try a lower launch angle'}else sub=Math.abs(K.wind)>.3&&Math.sign(K.wind)===Math.sign(R.f.x)?'The wind took it':'Aim closer to the goal';vel=v}
   roar(0)}
  if(!calm)shake=k==='miss'||(R.dfl&&k!=='goal')?0:.25;/* a touch off the wall has already been felt, when it happened */if(S.side){S.won=k==='goal';S.side.res[S.side.i]=S.won}else if(!S.demo&&S.path){S.tries++;S.won=k==='goal';if(S.kick===save.at){if(S.won){save.at++;save.tries=0}else save.tries=S.tries;store()}}buzz(k==='goal'?[30,40,60]:30)
@@ -1290,8 +1292,8 @@ const drama={on:false,z:0,line:0,beat:0,t:0,gap:.62,hold:0},HOLD=2.3;
 const TIGHT=.25,/* metres: the keeper only just got there, or only just didn't */reachBy=o=>o.air!==undefined?o.air:o.kind==='save'||o.beat<=0?o.spare:o.clear,keeperClose=o=>(o.kind==='goal'||o.kind==='save'||(!!o.sim&&o.sim.under))&&reachBy(o)<=TIGHT;
 /* Everything this shot was close to, one entry each: the post, the bar and the keeper. One is a heartbeat, two a double, three a triple.
    Post and bar count when the ball struck the goal side of them or passed inside them by under 10 cm, unless the keeper had it comfortably covered. */
-function closes(o){const l=[];if(o.dfl)return l;if(o.via)return o.sim.near?[{w:'keeper'},{w:o.sim.near.w,near:true}]:o.sim.own?[{w:'keeper',hit:true}]:[{w:'keeper'},{w:o.sim.hit,hit:true}];if(o.kind==='wall'||(o.sim&&!o.sim.under))return l;const live2=!(o.kind!=='save'&&o.beat<=0&&o.spare>TIGHT)&&!(o.kind==='save'&&o.spare>TIGHT);
- if(live2&&(o.sim||o.kind==='goal'||o.kind==='save'))for(const[w,gap]of Object.entries(gaps(o)).slice(0,2)){if(o.sim&&o.sim.hit===w)l.unshift({w,hit:true});else if(Math.abs(gap)<.1)l.push({w,gap})}
+function closes(o){const l=[];if(o.dfl)return l;if(o.via)return o.sim.near?[{w:'keeper'},{w:o.sim.near.w,near:true}]:o.sim.own?[{w:'keeper',hit:true}]:[{w:'keeper'},{w:o.sim.hit,hit:true},...(alsoHit(o)?[{w:alsoHit(o),hit:true,also:true}]:[])];if(o.kind==='wall'||(o.sim&&!o.sim.under))return l;const live2=!(o.kind!=='save'&&o.beat<=0&&o.spare>TIGHT)&&!(o.kind==='save'&&o.spare>TIGHT);
+ if(live2&&(o.sim||o.kind==='goal'||o.kind==='save'))for(const[w,gap]of Object.entries(gaps(o)).slice(0,2)){if(o.sim&&o.sim.hit===w)l.unshift({w,hit:true});else if(o.sim&&alsoHit(o)===w)l.push({w,hit:true,also:true});else if(Math.abs(gap)<.1)l.push({w,gap})}
  if(keeperClose(o))l.push({w:'keeper'});return l}
 const closeCall=o=>closes(o).length>0;
 /* Off the post or bar: one very slow, steady speed from the moment it hits the frame until after the margin has been shown.
@@ -1311,7 +1313,8 @@ const thump=()=>{for(const[at,v]of[[0,1],[.15,.7]]){tone(120,48,.17,.9*v,'sine',
 function margins(){const o=R,cm=v=>Math.max(1,Math.round(Math.abs(v)*100))+' cm',l=closes(o),many=l.length>1;
  return l.map(e=>{if(e.near){const q=o.sim.key;return{big:cm(o.sim.near.gap),sub:e.w==='bar'?(q.y>GH+PR?'over the bar':'from the bar'):Math.abs(q.x)>HW+PR?'outside the post':'from the post'}}if(e.hit&&e.w==='keeper')return{big:'In',sub:'off the keeper'};if(o.via&&e.w==='keeper'&&(o.kind==='goal'||o.spare>TIGHT))return{big:'Off',sub:'the keeper'};if(e.w==='keeper')return{big:keeperCm(o)+' cm',sub:o.kind==='save'?'from beating the keeper':o.beat>0?'past the keeper':o.kind==='goal'?"inside the keeper's reach":'from beating the keeper'};
   if(!e.hit)return{big:cm(e.gap),sub:e.w==='bar'?(e.gap<0?'above the bar':'under the bar'):e.gap<0?'outside the post':'inside the post'};
-  const m=o.sim;if(m.line&&!m.wide){if(m.goal)return m.down&&m.over>0?{big:cm(m.over),sub:'over the line'}:{big:many?'In':'Goal',sub:'off the '+m.hit};return{big:cm(m.shy),sub:'from crossing the line'}}
+  const m=o.sim,two=alsoHit(o);if(two&&m.goal&&!(m.down&&m.over>0))return e.also?{big:'In',sub:'off the '+e.w}:{big:'Off',sub:'the '+e.w};if(e.also)return{big:'Hit',sub:'the '+e.w+' too'};/* struck both: 'Off the bar, In off the post' */
+  if(m.line&&!m.wide){if(m.goal)return m.down&&m.over>0?{big:cm(m.over),sub:'over the line'}:{big:many?'In':'Goal',sub:'off the '+m.hit};return{big:cm(m.shy),sub:'from crossing the line'}}
   if(many&&(m.goal||m.short>=.1))return{big:m.goal?'In':'Hit',sub:m.goal?'off the '+m.hit:'the '+m.hit};return m.goal?{big:'Goal',sub:'off the '+m.hit}:{big:cm(m.short),sub:'from a goal'}})}
 /* Puts them on screen in broadcast-style letters: one big number, or a row for each thing it was close to.
    The letters have many layers, so each row is painted once, early in the slow motion, and only that finished picture is moved and scaled when it pops up. */
@@ -1421,7 +1424,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=152,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=155,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:`kick ${l.kick+1} of ${l.path?LEVELS.length:5}`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
