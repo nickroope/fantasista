@@ -38,7 +38,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 .mt{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 7px 10px;font-weight:800;font-size:13px;text-align:center}
 .st{background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:5px 4px 6px;text-align:center;font-weight:700;font-size:13px;line-height:1.2}.st b{display:block;font:400 20px/1.15 var(--disp);color:var(--hot);white-space:nowrap}.st span{display:block}
 #stat{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}#stat .st{font-size:13px;padding-inline:3px}#stat span{font-size:11.5px;line-height:1.15}#stat b{font-size:19px}#kg{display:block;width:100%;height:64px;margin-bottom:2px}#stat #gg{width:calc(100% + 6px);margin-inline:-3px;border-radius:6px 6px 0 0}
-#sp{grid-column:1/-1;display:grid;grid-template-columns:.72fr 1.08fr 1fr .72fr 1.4fr;background:var(--ink);color:#fff;border-radius:12px;padding:5px 2px 4px;text-align:center;box-shadow:0 4px 0 #0005}#sp div+div{border-left:1px solid #ffffff2e}#sp div{white-space:nowrap}#sp b{font:400 16px/1.2 var(--disp)}#sp i{margin-left:2px}#sp span{display:block}#sp span,#sp i{font:700 11px/1.15 inherit;font-size:clamp(9.5px,2.72vw,11px);letter-spacing:-.01em;line-height:1.15;font-weight:700;font-style:normal}#sp i{opacity:.75}@media(max-height:480px){#sp{display:none}}#wg,#gg{display:block;width:100%;height:64px;margin-bottom:2px}.st[data-c]{color:var(--ink)}.st[data-c] b{color:var(--ink)}.st[data-c=good]{background:#3fdc86}.st[data-c=ok]{background:var(--hot)}.st[data-c=poor]{background:#ff6b7d}
+#sp{grid-column:1/-1;display:grid;grid-template-columns:.72fr 1.08fr 1fr .72fr 1.4fr;background:var(--ink);color:#fff;border-radius:12px;padding:5px 2px 4px;text-align:center;box-shadow:0 4px 0 #0005}#sp div+div{border-left:1px solid #ffffff2e}#sp div{white-space:nowrap}#sp b{font:400 16px/1.2 var(--disp)}#sp i{margin-left:2px}#sp span{display:block;color:var(--hot)}#sp span,#sp i{font:700 11px/1.15 inherit;font-size:clamp(9.5px,2.72vw,11px);letter-spacing:-.01em;line-height:1.15;font-weight:700;font-style:normal}#sp i{opacity:.75}@media(max-height:480px){#sp{display:none}}#wg,#gg{display:block;width:100%;height:64px;margin-bottom:2px}.st[data-c]{color:var(--ink)}.st[data-c] b{color:var(--ink)}.st[data-c=good]{background:#3fdc86}.st[data-c=ok]{background:var(--hot)}.st[data-c=poor]{background:#ff6b7d}
 .mt.on{background:var(--hot)}
 .tr{position:relative;height:16px;margin-top:5px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(90deg,#fff 49%,var(--ink) 49% 51%,#fff 51%)}
 .mt:nth-child(2) .tr,.mt:last-child .tr{background:linear-gradient(90deg,#fff,#ff9dbe)}
@@ -87,7 +87,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 .drama #hud,.drama #panel{opacity:0;visibility:hidden}.drama #say small{visibility:hidden}#hud,#panel{transition:opacity .2s}
 @media(max-width:400px){#tr{gap:8px}#tr #tip{font-size:14.5px}#rpb{padding:0 10px;font-size:17px}}
 .rp #hud,.rp #say,.rp #panel,.rp .ov,.rp #aw{display:none!important}
-#say .why{font:400 clamp(21px,6.6vw,30px)/1.12 var(--disp);-webkit-text-stroke-width:6px;margin-top:5px}#say .why+.why{margin-top:1px}#say .hit{color:var(--hot)}.desk #say .why{font-size:24px}
+#say .why{font:400 clamp(21px,6.6vw,30px)/1.12 var(--disp);-webkit-text-stroke-width:6px;margin-top:5px}#say .why+.why{margin-top:1px}.desk #say .why{font-size:24px}
 #aw{position:fixed;z-index:8;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:420px;margin:auto;display:flex;align-items:center;gap:11px;padding:4px 14px 4px 7px;background:var(--ink);color:#fff;border:3px solid var(--hot);border-radius:16px;box-shadow:0 5px 0 #0006;visibility:hidden;transform:translateY(calc(-100% - 40px));transition:transform .3s ease-in,visibility 0s .3s}#aw.on{visibility:visible;transform:none;transition:transform .42s cubic-bezier(.2,1.5,.5,1)}#aw svg{width:48px;flex:none;display:block}#aw small{display:block;font-weight:800;font-size:13px;line-height:1.2;color:var(--hot)}#aw b{display:block;font:400 23px/1.1 var(--disp)}
 #acb{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:#fff;padding:8px;box-shadow:0 4px 0 var(--ink)}#acb svg{display:block;width:100%;height:100%}.hop #acb{display:none}
 #ac>div{max-height:100%;display:flex;flex-direction:column}#ac>div>*{flex:none}#ac #acl{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}#acl{list-style:none;margin:0;padding:0;border-top:2px solid #1d144022}#acl li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px solid #1d144022;font-size:14px;line-height:1.3;font-weight:500}#acl li>svg{width:52px;flex:none}#acl li>span{flex:1}#acl b{display:block;font:400 19px/1.15 var(--disp)}#acl .no b{color:#4c4869}#acl i{display:flex;gap:12px;margin-top:5px;font-style:normal;font-weight:800;font-size:13px}#acl i span{display:flex;align-items:center;gap:4px}#acl i svg{width:20px;display:block}#acl i .off{color:#4c4869;font-weight:500}
@@ -1196,7 +1196,7 @@ let uiDue=false;
 const go=p=>{phase=p;pt=0;uiDue=p==='after'&&drama.on&&!calm;if(!uiDue)showPhase()},/* the buttons and labels are out of sight in slow motion, so they are left until it ends */
  showPhase=()=>{uiDue=false;document.documentElement.dataset.p=phase;ui()};
 function newKick(){if(S.side)S.kick=S.side.ks[S.side.i].lv;K=S.side?S.side.ks[S.side.i]:S.path?kickAt(S.kick):setup(S.stage,S.kick);K.lie=lies(K);S.won=false;R=null;vel=null;trail=[];netHit=null;ball={x:0,y:.11,z:0,r:0};val=[.5,.03,.5,.5]/* direction starts far left */;$('say').textContent='';if(S.path&&BOSS[S.kick]&&!S.tries&&!S.demo){shout(BOSS[S.kick],'Boss kick');$('say').classList.add('boss')}go('dir');whistle();if(K.lie)toldLie(null)/* he left before he was told */}
-function shout(t,sub){const e=$('say');e.classList.remove('boss');e.textContent=t;/* sub: a line of small words, or for a goal the list from factors, one big line each */for(const[w,hit]of Array.isArray(sub)?sub:sub?[[sub]]:[]){const m=document.createElement('small');m.textContent=w;if(sub!==w)m.className=hit?'why hit':'why';e.append(m)}if(e.animate&&!calm){e.classList.remove('pop');e.animate([{transform:'scale(.4)'},{}],{duration:300,easing:'cubic-bezier(.2,1.8,.5,1)'})}}
+function shout(t,sub){const e=$('say');e.classList.remove('boss');e.textContent=t;/* sub: a line of small words, or for a goal the list from factors, one big line each */for(const[w]of Array.isArray(sub)?sub:sub?[[sub]]:[]){const m=document.createElement('small');m.textContent=w;if(sub!==w)m.className='why';e.append(m)}if(e.animate&&!calm){e.classList.remove('pop');e.animate([{transform:'scale(.4)'},{}],{duration:300,easing:'cubic-bezier(.2,1.8,.5,1)'})}}
 /* Take one kick of the path */
 function startKick(i){S={stage:LEVELS[i].p,kick:i,tries:i===save.at?save.tries:0,path:true};$('home').hidden=$('end').hidden=true;newKick()}
 /* A free kick from outside the path, for shot data from older versions */
@@ -1212,7 +1212,7 @@ const aim=()=>({h:val[0],d:val[1]*2-1,w:val[2]*2-1,p:val[3]});
 const onGoalV=(t,d)=>{const p=onGoal(t,d,K);return{x:p.x,z:p.z-K.D}};
 function land(){const k=R.kind,p=path(aim(),K,R.s),q=path(aim(),K,R.s-.02),dt=.02*K.T,v={x:(p.x-q.x)/dt,y:(p.y-q.y)/dt,z:(p.z-q.z)/dt};
  let t='',sub='';const off=R.lie?'Off the player lying down':'Off the wall';
- if(k==='goal'){t='Goal!';R.why=factors(R);sub=R.why.map(q=>q[0]).join(', ');vel={x:v.x*.5,y:v.y*.4,z:v.z};roar(1);confetti()}
+ if(k==='goal'){t='Goal!';R.why=factors();sub=R.why.map(q=>q[0]).join(', ');vel={x:v.x*.5,y:v.y*.4,z:v.z};roar(1);confetti()}
  else{
   if(k==='wall'){const d=R.dfl,w=path(aim(),K,wallS(aim(),K)),m=wallMiss(w.x,w.y,K),cm=Math.max(1,Math.round(m.d*100))+' cm '+m.t;t=d.how==='post'||d.how==='bar'?'Off the '+d.how+'!':d.how==='over'||d.how==='wide'?'Deflected':'Blocked';const by=d.how==='over'?'over':d.how==='wide'?'wide':'onto the '+d.how;sub=t==='Blocked'?R.lie?'By the player lying behind the wall':cm:off+' and '+by+(R.lie?'':'. It was '+cm);vel=null}
   if(k==='save'){t='Saved';sub=R.dfl?R.lie?'After a deflection off the player lying down':'After a deflection off the wall':R.via?(R.sim.near?'Off the keeper and '+Math.max(1,Math.round(R.sim.near.gap*100))+' cm past the '+R.sim.near.w:'Off the keeper, then off the '+struck(R)):R.plan.held?'Caught, with '+keeperCm(R)+' cm to spare':R.part==='glove'||R.part==='arm'?'The keeper had '+keeperCm(R)+' cm to spare':'Blocked with his '+(R.part==='leg'?'legs':R.part);thud()}
@@ -1228,18 +1228,17 @@ function touched(o){if(o.dfl){const z=o.dfl.sim,l=[[-1,o.lie?'lying':'wall']];if
  const m=o.sim;if(!m)return[];if(m.own)return['keeper'];const l=[[0,m.hit]];if(alsoHit(o))l.push([m.also.t,m.also.w]);if(!o.via&&m.tB>=0&&m.tB<m.tG)l.push([m.tB,'keeper'])/* off the frame, then in off him */;return(o.via?['keeper']:[]).concat(l.sort((a,b)=>a[0]-b[0]).map(q=>q[1]))}
 /* How far the ball was from the nearest player as it passed the wall, in whole cm as the card shows it */
 const wallCm=()=>{const p=path(aim(),K,wallS(aim(),K));return Math.round(Math.max(0,wallDist(p.x,p.y,K))*100)};
-/* What goes under the headline of a goal: [words, in yellow]. Only for goals that earn the slow motion, and the same words as its pop-up: what the ball
-   touched, and how far it was from whatever it only just missed. Any other goal is just a goal. In training, that kick's lesson comes first. */
+/* What goes under the headline of a goal: in training, that kick's lesson. Otherwise nothing, because the cards below already say how close it was and what it touched. */
 const GALE=20,mph=()=>Math.round(Math.hypot(K.wind,K.wz)*10);
-function factors(o){return[...(lesson()?[[lesson()[5]]]:[]),...(closeCall(o)?margins().map(m=>[m.big+' '+m.sub,true]):[])]}
+const factors=()=>lesson()?[[lesson()[5]]]:[];
 
 /* ---- Achievements ----
-   save.ach holds what has been earned: 1, or the best medal where there are three (3 bronze, 4 silver, 5 gold, as in MEDALS), or for First time the longest run.
+   save.ach holds what has been earned: 1, or the best medal where there are three (3 bronze, 4 silver, 5 gold, as in MEDALS), or for On the first attempt the longest run.
    save.corners counts goals in the top corner. The ids are permanent.
    Kicks on the path and in the challenges count. Shared shots and replays do not. */
 const CLOSE=20/* cm */,CORNERS=[5,20,50],WHISK=[25,10,5]/* cm */,INCH=[30,15,5]/* cm */,by=(l,u)=>`${l[0]}${u} for bronze, ${l[1]}${u} for silver, ${l[2]}${u} for gold`,ACH=[
  ['first','First goal','Score a goal'],
- ['streak','First time','Score on your first try, then keep the run going. New kicks on the path after the training and challenge kicks count, and a miss ends the run'],
+ ['streak','On the first attempt','Score on your first attempt, then keep the run going. New kicks on the path after the training and challenge kicks count, and a miss ends the run'],
  ['corner','Top corner','Goals in the top corner: '+by(CORNERS,''),1],
  ['post','In off the post','Score off the post'],['bar','In off the crossbar','Score off the crossbar'],['keeper','In off the keeper','Score after the keeper gets a touch'],
  ['pin','Pinball','Score after hitting two things for bronze, three for silver (Super pinball) or four for gold (Mega pinball)',1],
@@ -1252,8 +1251,9 @@ const nearer=(cm,l)=>cm<=l[2]?5:cm<=l[1]?4:cm<=l[0]?3:0;
 const pct=v=>Math.round(Math.abs(v)*100);/* as the bottom row shows it */
 /* First-try goals in a row: save.run now, save.ach.streak the best. A kick replayed after it has been scored neither adds to the run nor ends it. */
 function runOn(front){if(!S.side&&(!front||S.kick<TRAIN))return;save.run=S.won&&(S.side||S.tries===1)?(save.run|0)+1:0;R.run=save.run;store()}
-const inRow=n=>n<2?'First time':n===2?'Back to back':(['Three','Four','Five','Six','Seven','Eight','Nine','Ten'][n-3]||n)+' in a row';
-const achName=(id,n)=>id==='streak'?inRow(n):id==='pin'?['Pinball','Super pinball','Mega pinball'][n-3]:ACH.find(q=>q[0]===id)[1];
+const achName=(id,n)=>id==='pin'?['Pinball','Super pinball','Mega pinball'][n-3]:ACH.find(q=>q[0]===id)[1];
+/* What was done to earn it, for the small line above the name on the banner. i is the medal: 0 bronze, 1 silver, 2 gold */
+const achDid=(id,n)=>{const i=n-3,m=MEDALS[n]+': ',c=['two','three','four'][i];return{first:()=>'Scored a goal',streak:()=>n+' in a row',corner:()=>m+CORNERS[i]+' goals in the top corner',post:()=>'Scored off the post',bar:()=>'Scored off the crossbar',keeper:()=>'Scored after the keeper touched it',pin:()=>m+'hit '+c+' things and scored',line:()=>m+'over the line by '+INCH[i]+' cm or less',whisk:()=>m+'within '+WHISK[i]+' cm of the keeper',needle:()=>m+c+' near misses within '+CLOSE+' cm',bolt:()=>'Scored with more than 95% power',maxp:()=>'Scored with 100% power',maxc:()=>'Scored with 100% curve',maxa:()=>'Scored with a 100% launch angle',wind:()=>'Scored in a wind of '+GALE+' mph or more'}[id]()};
 /* A clean goal: how many of the wall, the keeper, the post and the bar it went close to */
 const squeezed=o=>o.sim||o.dfl||o.via?0:(K.n&&wallCm()<=CLOSE)+(!K.st.open&&keeperCm(o)<=CLOSE)+(Math.round(o.fg.post*100)<=CLOSE)+(Math.round(o.fg.bar*100)<=CLOSE);
 let won=[],wonT=0;/* waiting to be shown, one at a time, and how long the one on screen has been up */
@@ -1262,7 +1262,7 @@ function award(o){const hit=touched(o),n=squeezed(o),got={first:1,wind:mph()>=GA
  if(o.run>1||(o.run===1&&!save.ach.streak)){won.push(['streak',o.run]);save.ach={...save.ach,streak:Math.max(o.run,save.ach.streak|0)};any=true}/* every step of a run is announced, a lone first try only once */
  for(const[id]of ACH)if(got[id]>(save.ach[id]||0)){save.ach={...save.ach,[id]:got[id]};won.push([id,got[id]]);any=true}if(any)store()}
 /* They wait for the slow motion to end, and for any window or replay to close. A tap sends one away */
-function wonStep(dt){const e=$('aw');if(!won.length||live||drama.on||dlgOpen())return;if(!wonT){const[id,n]=won[0];e.innerHTML=badge(id,n)+`<span><small>${id==='streak'?n>1?'First-time streak':'Achievement':n>2?MEDALS[n]+' achievement':'Achievement'}</small><b>${achName(id,n)}</b></span>`;e.classList.add('on');[[784,0],[988,.1],[1175,.2],[1568,.3]].forEach(([f,at])=>tone(f,f,.32,.2,'triangle',at));buzz([20,50,20,50,50])}
+function wonStep(dt){const e=$('aw');if(!won.length||live||drama.on||dlgOpen())return;if(!wonT){const[id,n]=won[0];e.innerHTML=badge(id,n)+`<span><small>${achDid(id,n)}</small><b>${achName(id,n)}</b></span>`;e.classList.add('on');[[784,0],[988,.1],[1175,.2],[1568,.3]].forEach(([f,at])=>tone(f,f,.32,.2,'triangle',at));buzz([20,50,20,50,50])}
  wonT+=dt;if(wonT>(won.length>1?2.5:3.4))e.classList.remove('on');if(wonT>(won.length>1?2.85:3.8)){won.shift();wonT=0}}
 const twoLine=(d,w,f)=>`<path d="${d}" stroke="#1d1440" stroke-width="${w+4}"/><path d="${d}" stroke="${f}" stroke-width="${w}"/>`;
 const ballS=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/12})"><circle r="12" fill="#fff" stroke="#1d1440" stroke-width="${2.4*12/r}"/><path d="M0-5L4.800-1.500L3-4.200" fill="none"/><path d="M0-5.500L5.200-1.700L3.200 4.400H-3.200L-5.200-1.700Z" fill="#1d1440"/><path d="M0-5.500V-11M5.200-1.700L10.500-3.500M3.200 4.400L6.500 9M-3.200 4.400L-6.500 9M-5.200-1.700L-10.500-3.500" stroke="#1d1440" stroke-width="2"/></g>`;
@@ -1529,7 +1529,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=163,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=166,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz,...(k.lie?[1]:[])].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:l.path?kickName(l.kick,true):`kick ${l.kick+1} of 5`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
