@@ -949,10 +949,10 @@ function rebound(p,v,first,at,steps=660,guard=null,sky=null){const dt=1/240,pts=
   if(tOut<0&&(p[2]<-.9||(p[2]>.35&&!inGoal)))tOut=i*dt;
   pts.push([p[0],p[1],p[2]]);if(sky&&p[1]<=BR&&Math.abs(v[1])<.6&&Math.hypot(v[0],v[2])<.03)break/* at rest */}
  /* 'down' is the classic one: off the bar and bouncing on or near the line. */
- const goal=tG>=0,down=hit==='bar'&&!!land&&land.t>.05&&land.t<.9&&Math.abs(land.x)<HW+(goal?0:.4)/* or just outside the post: nobody can tell until it is down */&&Math.abs(land.d)<1.2,/* lands within 1.2 m of the line, either side */close=down,
+ const goal=tG>=0,down=hit==='bar'&&!!land&&land.t>.05&&land.t<.9&&Math.abs(land.x)<HW+(goal?0:.4)/* or just outside the post: nobody can tell until it is down */&&land.d>-2&&land.d<1.2,/* lands up to 2 m in front of the line, or 1.2 m behind it */close=down,
   /* off the post and back across the face of the goal: moving along the line faster than it comes away from it */
   w=pts[Math.min(12,pts.length-1)],along=-Math.sign(at[0])*(w[0]-p0[0]),across=hit==='post'&&along>0&&along>p0[2]-w[2],
-  /* The second, goal-line slow motion is only for real line calls: off the post and in, or back across the face of the goal, or under 10 cm from being a goal, or down off the bar and landing within 1.2 m of the line */
+  /* The second, goal-line slow motion is only for real line calls: off the post and in, or back across the face of the goal, or under 10 cm from being a goal, or down off the bar and landing up to 2 m in front of the line */
   /* off the bar and then the post is as much a line call as off the post alone */
   both=!!also&&also.w==='post'&&!down&&(goal||(tR>.02&&deep>p0[2]+.02&&deep>-.3)),
   line=under&&(hit==='post'?goal||(first[3]!==undefined?first[3]:Math.abs(at[0])-(HW-BR))<.1/* under 10 cm from going in cleanly */||across||(tR>.02&&deep>p0[2]+.02&&deep>-.3):close||both),
@@ -1587,7 +1587,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 /* ---- Shot data ----
    Everything needed to play a shot again exactly: the free kick as it was set up and where the four taps landed.
    VER goes up with every release, so an old shot can be run on the rules it was played with. */
-const VER=177,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const VER=178,shotSum=t=>{let h=7;for(const q of t)h=(h*31+q.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
 function shotCode(l){const k=l.K,t=[VER,l.path?'L'+LEVELS[l.kick].id:l.stage+'.'+l.kick,[k.D,k.phi,k.wx,k.side,k.kx,k.wind,k.wz,...(k.lie?[k.lie]:[])].join(','),l.val.join(',')].join('|');return'#'+t+'|'+shotSum(t)+'#'}
 function shotText(l){const o=l.R,k=l.K,was=[K,R,val];K=k;R=o;val=l.val;const a=aim(),st=shotStats(a,k,o,o.s),n=strip(a,k,o,true),near=closes(o).map(e=>(e.hit?'hit ':'')+e.w),pop=o.fired?margins().map(m=>m.big+' '+m.sub).join(', '):'';[K,R,val]=was;
  const secs=(l.p1-l.p0)/1000;return[`Fantasista shot, version ${VER}`,`${STAGES[l.stage].name}, ${l.side?`challenge kick ${l.side} of 5`:l.path?kickName(l.kick,true):`kick ${l.kick+1} of 5`}: ${(o.said||['']).filter(Boolean).join(' ')}`,shotCode(l),
